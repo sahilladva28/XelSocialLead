@@ -1,14 +1,19 @@
 {
-  "name": "lead-management-crm",
+  "name": "xelsociallead",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
     "bcryptjs": "^2.4.3",
     "jose": "^5.9.6",
     "lucide-react": "^0.468.0",

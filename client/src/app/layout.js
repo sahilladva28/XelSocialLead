@@ -1,28 +1,18 @@
+import "@fontsource-variable/sora";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const metadata = {
-  title: "ZOKEP — Capture. Convert. Close | Lead Management CRM",
+  title: "XelSocialLead — Universal Social, Mail & Lead Management CRM",
   description:
-    "ZOKEP Lead Management CRM with status pipelines, role-based assignment, and custom fields.",
+    "XelSocialLead captures, routes, and converts leads from Meta, Instagram, LinkedIn, Google Ads, WhatsApp, and Email campaigns with AI pipelines, SLA routing, and ROI analytics.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "ZOKEP CRM",
+    title: "XelSocialLead CRM",
   },
   icons: {
     icon: "/icons/icon-192.png",
@@ -31,18 +21,14 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#1E4D6B",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
@@ -55,7 +41,7 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-slate-50 text-slate-900 antialiased font-[family-name:var(--font-sans)]"
+        className="min-h-screen bg-parchment text-light-on-surface antialiased font-body text-body-md"
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>

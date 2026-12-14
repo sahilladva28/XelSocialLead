@@ -1,5 +1,5 @@
-const CACHE_NAME = "zokep-crm-v2";
-const STATIC_ASSETS = ["/icons/icon-192.png", "/icons/icon-512.png", "/logo.png"];
+const CACHE_NAME = "xelsociallead-crm-v3";
+const STATIC_ASSETS = ["/icons/icon-192.png", "/icons/icon-512.png", "/logo.png", "/logo-light.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -40,10 +40,10 @@ self.addEventListener("fetch", (event) => {
 // Background Web Push Notification (works even when screen is off or app is closed)
 self.addEventListener("push", (event) => {
   let payload = {
-    title: "ZOKEP CRM Alert",
+    title: "XelSociallead CRM Alert",
     body: "You have a new lead update or follow-up reminder.",
     url: "/dashboard",
-    tag: "zokep-crm-alert",
+    tag: "xelsociallead-crm-alert",
   };
 
   if (event.data) {
@@ -60,7 +60,7 @@ self.addEventListener("push", (event) => {
     icon: "/icons/icon-192.png",
     badge: "/icons/icon-192.png",
     vibrate: [250, 120, 250, 120, 250],
-    tag: payload.tag || "zokep-crm-alert",
+    tag: payload.tag || "xelsociallead-crm-alert",
     renotify: true,
     requireInteraction: true,
     silent: false,

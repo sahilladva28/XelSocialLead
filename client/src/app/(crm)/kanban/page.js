@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Plus, GripVertical, ChevronDown, ChevronRight, ArrowRightLeft } from "lucide-react";
+import {
+  Plus,
+  GripVertical,
+  ChevronDown,
+  ChevronRight,
+  ArrowRightLeft,
+} from "lucide-react";
 import { useCrm } from "@/context/CrmContext";
 import LeadModal from "@/components/LeadModal";
 import LeadDrawer from "@/components/LeadDrawer";
@@ -64,18 +70,19 @@ export default function KanbanPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-yale-blue">
             Status Pipeline
           </h1>
-          <p className="text-sm text-slate-500">
-            Drag and drop leads across stages to update their status.
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            Move social, email, and inbound leads across stages from New Lead to
+            Closed Won.
           </p>
         </div>
 
         {canEdit && (
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer self-start"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-yale-blue px-4 py-2 font-label text-label-md text-white hover:opacity-95 cursor-pointer self-start"
           >
             <Plus className="h-4 w-4" />
             Add Lead
@@ -87,23 +94,23 @@ export default function KanbanPage() {
         <KanbanSkeleton stages={4} />
       ) : (
         <div className="space-y-4">
-          {/* Stage Quick Filter Bar */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          {/* Stage Quick Filter Strip */}
+          <div className="bg-light-surface-bright border border-dust-grey rounded-md p-2 flex items-center gap-1.5 overflow-x-auto">
             <button
               type="button"
               onClick={() => setActiveStage("all")}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm px-3 py-1.5 font-label text-label-sm transition-colors cursor-pointer ${
                 activeStage === "all"
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  ? "bg-yale-blue text-white"
+                  : "border border-dust-grey bg-parchment text-light-on-surface hover:bg-linen"
               }`}
             >
               <span>All Stages</span>
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                className={`rounded-sm px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                   activeStage === "all"
                     ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-600"
+                    : "bg-linen text-yale-blue"
                 }`}
               >
                 {leads.length}
@@ -117,10 +124,10 @@ export default function KanbanPage() {
                   key={col.id}
                   type="button"
                   onClick={() => setActiveStage(col.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm px-3 py-1.5 font-label text-label-sm transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-indigo-600 text-white shadow-xs"
-                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                      ? "bg-yale-blue text-white"
+                      : "border border-dust-grey bg-parchment text-light-on-surface hover:bg-linen"
                   }`}
                 >
                   <span
@@ -131,10 +138,10 @@ export default function KanbanPage() {
                   />
                   <span>{col.label}</span>
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    className={`rounded-sm px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                       isSelected
                         ? "bg-white/20 text-white"
-                        : "bg-slate-100 text-slate-600"
+                        : "bg-linen text-yale-blue"
                     }`}
                   >
                     {count}
@@ -163,26 +170,26 @@ export default function KanbanPage() {
                       setDraggedId(null);
                     }
                   }}
-                  className="rounded-2xl border border-slate-200 bg-slate-100/70 p-3.5 sm:p-4 transition-colors"
+                  className="rounded-md border border-dust-grey bg-linen p-3.5 sm:p-4 transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => toggleCollapse(col.id)}
-                    className="flex w-full items-center justify-between gap-2 cursor-pointer"
+                    className="flex w-full items-center justify-between gap-2 pb-2 border-b border-dust-grey cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="h-3 w-3 rounded-full"
+                        className="h-2.5 w-2.5 rounded-full"
                         style={{ backgroundColor: col.color }}
                       />
-                      <h2 className="text-sm font-bold text-slate-800">
+                      <h2 className="font-title text-title-md text-yale-blue">
                         {col.label}
                       </h2>
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-600 border border-slate-200">
+                      <span className="rounded-full bg-light-surface-bright px-2.5 py-0.5 font-mono text-mono-sm text-yale-blue border border-dust-grey">
                         {colLeads.length}
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-light-on-surface-variant">
                       {isCollapsed ? (
                         <>
                           <span>Show</span>
@@ -200,8 +207,8 @@ export default function KanbanPage() {
                   {!isCollapsed && (
                     <div className="mt-3">
                       {colLeads.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-slate-300/80 bg-white/40 py-4 text-center text-xs font-medium text-slate-500">
-                          No leads in {col.label} — drag a lead here
+                        <div className="rounded-sm border border-dashed border-dust-grey bg-light-surface-bright/60 py-5 text-center text-xs font-medium text-light-on-surface-variant">
+                          No leads in {col.label} — drag a lead card here
                         </div>
                       ) : (
                         <div className="max-h-[380px] sm:max-h-[460px] overflow-y-auto pr-1 grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -218,10 +225,10 @@ export default function KanbanPage() {
                                   mode: "view",
                                 })
                               }
-                              className="group rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-all hover:border-indigo-300 hover:shadow-sm cursor-pointer"
+                              className="group rounded-sm border border-dust-grey bg-light-surface-bright p-3.5 transition-all hover:border-yale-blue cursor-pointer"
                             >
                               <div className="flex items-start justify-between gap-2">
-                                <span className="font-semibold text-sm text-slate-900 group-hover:text-indigo-600 truncate">
+                                <span className="font-title text-title-md text-light-on-surface group-hover:text-yale-blue truncate">
                                   {lead.name}
                                 </span>
                                 <div className="flex items-center gap-1 shrink-0">
@@ -236,7 +243,7 @@ export default function KanbanPage() {
                                           targetStatus: lead.status,
                                         });
                                       }}
-                                      className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                                      className="inline-flex items-center gap-1 rounded-sm border border-dust-grey bg-powder-petal px-1.5 py-0.5 text-[10px] font-semibold text-light-on-surface hover:opacity-90 cursor-pointer"
                                       title="Move Stage & Set Follow-up"
                                     >
                                       <ArrowRightLeft className="h-2.5 w-2.5" />
@@ -244,19 +251,19 @@ export default function KanbanPage() {
                                     </button>
                                   )}
                                   {canEdit && (
-                                    <GripVertical className="hidden sm:block h-4 w-4 text-slate-300 group-hover:text-slate-400" />
+                                    <GripVertical className="hidden sm:block h-4 w-4 text-dust-grey group-hover:text-yale-blue" />
                                   )}
                                 </div>
                               </div>
 
                               {(lead.company || lead.source) && (
-                                <p className="mt-0.5 text-xs text-slate-500 truncate">
+                                <p className="mt-0.5 text-xs text-light-on-surface-variant truncate">
                                   {lead.company || lead.source}
                                 </p>
                               )}
 
-                              <div className="mt-3 flex items-center justify-between">
-                                <span className="text-[11px] font-medium capitalize text-slate-500">
+                              <div className="mt-3 pt-2 border-t border-dust-grey/70 flex items-center justify-between">
+                                <span className="font-mono text-[11px] font-medium capitalize text-light-on-surface-variant">
                                   {lead.priority} priority
                                 </span>
                                 {lead.assignedTo ? (
@@ -265,7 +272,7 @@ export default function KanbanPage() {
                                     style={{
                                       backgroundColor:
                                         lead.assignedTo.avatarColor ||
-                                        "#4f46e5",
+                                        "#1E4D6B",
                                     }}
                                     title={lead.assignedTo.name}
                                   >
@@ -274,7 +281,7 @@ export default function KanbanPage() {
                                       .toUpperCase()}
                                   </span>
                                 ) : (
-                                  <span className="text-[10px] text-slate-400">
+                                  <span className="font-mono text-[10px] text-light-on-surface-variant">
                                     Unassigned
                                   </span>
                                 )}

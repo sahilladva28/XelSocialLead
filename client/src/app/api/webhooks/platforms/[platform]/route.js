@@ -189,7 +189,7 @@ export async function GET(request, { params }) {
   return NextResponse.json({
     ok: true,
     platform,
-    message: `ZOKEP ${platform} webhook endpoint ready`,
+    message: `XelSociallead ${platform} webhook endpoint ready`,
   });
 }
 

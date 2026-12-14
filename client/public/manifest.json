@@ -1,13 +1,13 @@
 {
-  "name": "ZOKEP — Lead Management CRM",
-  "short_name": "ZOKEP CRM",
+  "name": "XelSocialLead — Overseas Education & Lead CRM",
+  "short_name": "XelSocialLead",
   "description": "Capture, convert, and close leads with real-time follow-up reminders and pipeline tracking.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1120",
-  "theme_color": "#4f46e5",
+  "background_color": "#132D42",
+  "theme_color": "#1E4D6B",
   "categories": ["business", "productivity"],
   "icons": [
     {

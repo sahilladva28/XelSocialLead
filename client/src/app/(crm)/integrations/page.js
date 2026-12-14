@@ -9,12 +9,12 @@ export default function IntegrationsPage() {
 
   if (user && user.role !== "admin") {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+      <div className="mx-auto max-w-xl rounded-md border border-dust-grey bg-light-surface-bright p-8 text-center">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-md bg-powder-petal/35 text-[#8E351A]">
           <ShieldAlert className="h-6 w-6" />
         </div>
-        <h2 className="text-lg font-bold text-slate-900">Admin Access Required</h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <h2 className="font-headline text-lg font-bold text-deep-navy">Admin Access Required</h2>
+        <p className="mt-1 text-sm text-slate-body">
           Only workspace administrators can configure lead capture integrations and webhook credentials.
         </p>
       </div>

@@ -54,7 +54,7 @@ export async function POST(request) {
 
     const currency = (process.env.RAZORPAY_CURRENCY || "USD").toUpperCase();
     const amountInSubunits = Math.round(quote.totalAmount * 100);
-    const receipt = `zokep_${crypto.randomBytes(6).toString("hex")}`;
+    const receipt = `xelsociallead_${crypto.randomBytes(6).toString("hex")}`;
     const authHeader = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
 
     const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {

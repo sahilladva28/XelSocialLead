@@ -16,7 +16,7 @@ export async function GET(request) {
   }
   return NextResponse.json({
     ok: true,
-    message: "ZOKEP Lead Webhook Endpoint Ready",
+    message: "XelSociallead Lead Webhook Endpoint Ready",
   });
 }
 

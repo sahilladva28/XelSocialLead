@@ -148,18 +148,18 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            ZOKEP Settings
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-yale-blue">
+            XelSocialLead Settings
           </h1>
-          <p className="text-sm text-slate-500">
-            Customize your business profile, pipeline stages, lead sources, and dynamic fields.
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            Customize your agency profile, pipeline stages, lead sources, and dynamic fields.
           </p>
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-60 transition-colors cursor-pointer self-start"
+          className="inline-flex items-center gap-2 rounded-sm bg-yale-blue px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer self-start"
         >
           <Save className="h-4 w-4" />
           {saving ? "Saving..." : "Save Settings"}
@@ -167,7 +167,7 @@ export default function SettingsPage() {
       </div>
 
       {savedMsg && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+        <div className="flex items-center gap-2 rounded-sm border border-success/30 bg-[#E6F4EC] px-4 py-3 text-sm font-medium text-success">
           <CheckCircle2 className="h-4 w-4" />
           {savedMsg}
         </div>
@@ -176,16 +176,16 @@ export default function SettingsPage() {
       {/* Top Row: Business Profile & Lead Sources */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Business Profile */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+        <div className="rounded-md border border-dust-grey bg-light-surface-bright p-6 space-y-5">
+          <div className="flex items-center gap-2.5 border-b border-light-outline-variant pb-3.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-linen border border-dust-grey text-yale-blue">
               <Building2 className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="font-headline text-base font-bold text-on-accent">
                 Business Profile
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-light-on-surface-variant">
                 Workspace identity &amp; automatic lead routing
               </p>
             </div>
@@ -193,7 +193,7 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block font-label text-xs font-semibold text-on-accent mb-1.5">
                 Business Name
               </label>
               <input
@@ -203,12 +203,12 @@ export default function SettingsPage() {
                   setForm({ ...form, businessName: e.target.value })
                 }
                 placeholder="Your Company Name"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-sm border border-dust-grey bg-parchment px-3.5 py-2 text-sm text-on-accent focus:border-yale-blue focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block font-label text-xs font-semibold text-on-accent mb-1.5">
                 Industry
               </label>
               <LuxurySelect
@@ -222,12 +222,12 @@ export default function SettingsPage() {
           </div>
 
           {/* Toggle Switch for Round-Robin */}
-          <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3">
+          <div className="flex items-center justify-between rounded-sm border border-dust-grey bg-parchment px-4 py-3">
             <div className="pr-4">
-              <p className="text-sm font-semibold text-slate-800">
+              <p className="font-label text-sm font-semibold text-on-accent">
                 Auto-Assign Round-Robin
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-light-on-surface-variant">
                 Automatically distribute new &amp; public leads evenly across active team members
               </p>
             </div>
@@ -242,7 +242,7 @@ export default function SettingsPage() {
                 })
               }
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                form.autoAssignRoundRobin ? "bg-indigo-600" : "bg-slate-300"
+                form.autoAssignRoundRobin ? "bg-yale-blue" : "bg-dust-grey"
               }`}
             >
               <span
@@ -255,16 +255,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Lead Sources */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600">
+        <div className="rounded-md border border-dust-grey bg-light-surface-bright p-6 space-y-5">
+          <div className="flex items-center gap-2.5 border-b border-light-outline-variant pb-3.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-powder-petal/45 border border-dust-grey text-yale-blue">
               <Share2 className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="font-headline text-base font-bold text-on-accent">
                 Lead Sources
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-light-on-surface-variant">
                 Channels available when creating or capturing leads
               </p>
             </div>
@@ -274,7 +274,7 @@ export default function SettingsPage() {
             {form.sources.map((src, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-700"
+                className="inline-flex items-center justify-between gap-2 rounded-sm border border-dust-grey bg-parchment px-3 py-2 sm:py-1.5 font-label text-xs font-semibold text-on-accent"
               >
                 <span className="truncate">{src}</span>
                 <button
@@ -285,7 +285,7 @@ export default function SettingsPage() {
                       sources: form.sources.filter((_, i) => i !== idx),
                     })
                   }
-                  className="rounded-full p-0.5 text-slate-400 hover:bg-rose-100 hover:text-rose-600 transition-colors cursor-pointer"
+                  className="rounded-full p-0.5 text-light-on-surface-variant hover:bg-[#FFDAD6] hover:text-[#93000A] transition-colors cursor-pointer"
                   title="Remove source"
                 >
                   ×
@@ -306,12 +306,12 @@ export default function SettingsPage() {
                   addSource();
                 }
               }}
-              className="flex-1 rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="flex-1 rounded-sm border border-dust-grey bg-parchment px-3.5 py-2 text-sm text-on-accent focus:border-yale-blue focus:bg-white focus:outline-none"
             />
             <button
               type="button"
               onClick={addSource}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-dust-grey bg-linen px-4 py-2 font-label text-sm font-semibold text-yale-blue hover:bg-powder-petal cursor-pointer transition-colors"
             >
               <Plus className="h-4 w-4" />
               Add
@@ -323,17 +323,17 @@ export default function SettingsPage() {
       {/* Bottom Row: Pipeline Statuses & Custom Lead Fields */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Pipeline Statuses */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+        <div className="rounded-md border border-dust-grey bg-light-surface-bright p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-light-outline-variant pb-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-almond-silk/55 border border-dust-grey text-yale-blue">
                 <GitBranch className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="font-headline text-base font-bold text-on-accent">
                   Pipeline Statuses
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-light-on-surface-variant">
                   Define and reorder the stages every lead moves through
                 </p>
               </div>
@@ -341,7 +341,7 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={addStatus}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm border border-dust-grey bg-linen px-3 py-2 font-label text-xs font-semibold text-yale-blue hover:bg-powder-petal cursor-pointer transition-colors"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Status
@@ -352,7 +352,7 @@ export default function SettingsPage() {
             {form.statuses.map((st, idx) => (
               <div
                 key={st.id}
-                className="flex flex-wrap items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 p-2.5"
+                className="flex flex-wrap items-center gap-2.5 rounded-sm border border-dust-grey bg-parchment p-2.5"
               >
                 <input
                   type="color"
@@ -362,7 +362,7 @@ export default function SettingsPage() {
                     next[idx] = { ...st, color: e.target.value };
                     setForm({ ...form, statuses: next });
                   }}
-                  className="h-8 w-8 shrink-0 cursor-pointer rounded-lg border border-slate-200 bg-white p-0.5"
+                  className="h-8 w-8 shrink-0 cursor-pointer rounded-sm border border-dust-grey bg-light-surface-bright p-0.5"
                   title="Stage color"
                 />
 
@@ -374,7 +374,7 @@ export default function SettingsPage() {
                     next[idx] = { ...st, label: e.target.value };
                     setForm({ ...form, statuses: next });
                   }}
-                  className="flex-1 min-w-[130px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium focus:border-indigo-500 focus:outline-none"
+                  className="flex-1 min-w-[130px] rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-1.5 text-sm font-medium text-on-accent focus:border-yale-blue focus:outline-none"
                 />
 
                 <LuxurySelect
@@ -387,9 +387,9 @@ export default function SettingsPage() {
                     setForm({ ...form, statuses: next });
                   }}
                   options={[
-                    { value: "open", label: "Open Stage", color: "#6366f1" },
-                    { value: "won", label: "Won (Converted)", color: "#10b981" },
-                    { value: "lost", label: "Lost (Closed)", color: "#ef4444" },
+                    { value: "open", label: "Open Stage", color: "#1E4D6B" },
+                    { value: "won", label: "Won (Converted)", color: "#0F5132" },
+                    { value: "lost", label: "Lost (Closed)", color: "#BA1A1A" },
                   ]}
                 />
 
@@ -398,7 +398,7 @@ export default function SettingsPage() {
                     type="button"
                     disabled={idx === 0}
                     onClick={() => moveStatus(idx, -1)}
-                    className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
+                    className="rounded-sm border border-dust-grey bg-light-surface-bright p-1.5 text-yale-blue hover:bg-linen disabled:opacity-35 cursor-pointer"
                     title="Move up"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
@@ -407,7 +407,7 @@ export default function SettingsPage() {
                     type="button"
                     disabled={idx === form.statuses.length - 1}
                     onClick={() => moveStatus(idx, 1)}
-                    className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
+                    className="rounded-sm border border-dust-grey bg-light-surface-bright p-1.5 text-yale-blue hover:bg-linen disabled:opacity-35 cursor-pointer"
                     title="Move down"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
@@ -421,7 +421,7 @@ export default function SettingsPage() {
                           statuses: form.statuses.filter((_, i) => i !== idx),
                         })
                       }
-                      className="rounded-lg bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+                      className="rounded-sm bg-[#FFDAD6] p-1.5 text-[#93000A] hover:bg-[#BA1A1A] hover:text-white transition-colors cursor-pointer"
                       title="Delete stage"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -434,25 +434,25 @@ export default function SettingsPage() {
         </div>
 
         {/* Custom Lead Fields */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+        <div className="rounded-md border border-dust-grey bg-light-surface-bright p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-light-outline-variant pb-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-[#E6F4EC] border border-success/30 text-success">
                 <SlidersHorizontal className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="font-headline text-base font-bold text-on-accent">
                   Custom Lead Fields
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Capture industry-specific fields on leads &amp; public form
+                <p className="text-xs text-light-on-surface-variant">
+                  Capture custom fields on leads &amp; public forms
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={addCustomField}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-dust-grey bg-linen px-3.5 py-2 font-label text-xs font-semibold text-yale-blue hover:bg-powder-petal cursor-pointer transition-colors"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Field
@@ -460,7 +460,7 @@ export default function SettingsPage() {
           </div>
 
           {form.customFields.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 py-10 text-center text-xs text-slate-500">
+            <div className="rounded-sm border border-dashed border-dust-grey bg-parchment py-10 text-center text-xs text-light-on-surface-variant">
               No custom fields yet. Click &ldquo;Add Field&rdquo; to create one.
             </div>
           ) : (
@@ -468,7 +468,7 @@ export default function SettingsPage() {
               {form.customFields.map((cf, idx) => (
                 <div
                   key={cf.key}
-                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-3"
+                  className="rounded-sm border border-dust-grey bg-parchment p-3.5 space-y-3"
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
                     <input
@@ -480,7 +480,7 @@ export default function SettingsPage() {
                         next[idx] = { ...cf, label: e.target.value };
                         setForm({ ...form, customFields: next });
                       }}
-                      className="flex-1 min-w-[150px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium focus:border-indigo-500 focus:outline-none"
+                      className="flex-1 min-w-[150px] rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-1.5 text-sm font-medium text-on-accent focus:border-yale-blue focus:outline-none"
                     />
 
                     <LuxurySelect
@@ -500,7 +500,7 @@ export default function SettingsPage() {
                       ]}
                     />
 
-                    <label className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-1.5 font-label text-xs font-medium text-on-accent cursor-pointer">
                       <input
                         type="checkbox"
                         checked={Boolean(cf.required)}
@@ -509,7 +509,7 @@ export default function SettingsPage() {
                           next[idx] = { ...cf, required: e.target.checked };
                           setForm({ ...form, customFields: next });
                         }}
-                        className="rounded border-slate-300"
+                        className="rounded border-dust-grey text-yale-blue"
                       />
                       Required
                     </label>
@@ -524,7 +524,7 @@ export default function SettingsPage() {
                           ),
                         })
                       }
-                      className="rounded-lg bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+                      className="rounded-sm bg-[#FFDAD6] p-1.5 text-[#93000A] hover:bg-[#BA1A1A] hover:text-white transition-colors cursor-pointer"
                       title="Delete field"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -532,15 +532,15 @@ export default function SettingsPage() {
                   </div>
 
                   {cf.type === "select" && (
-                    <div className="space-y-2 border-t border-slate-200/70 pt-2.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <div className="space-y-2 border-t border-light-outline-variant pt-2.5">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-yale-blue">
                         Dropdown Options
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {(cf.options || []).map((opt, optIdx) => (
                           <span
                             key={optIdx}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                            className="inline-flex items-center gap-1.5 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-1 text-xs font-medium text-on-accent"
                           >
                             {opt}
                             <button
@@ -555,7 +555,7 @@ export default function SettingsPage() {
                                 };
                                 setForm({ ...form, customFields: next });
                               }}
-                              className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                              className="text-light-on-surface-variant hover:text-[#BA1A1A] cursor-pointer"
                             >
                               ×
                             </button>
@@ -579,12 +579,12 @@ export default function SettingsPage() {
                               addFieldOption(idx);
                             }
                           }}
-                          className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs focus:border-indigo-500 focus:outline-none"
+                          className="flex-1 rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-1.5 text-xs text-on-accent focus:border-yale-blue focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => addFieldOption(idx)}
-                          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                          className="rounded-sm border border-dust-grey bg-linen px-3 py-1.5 font-label text-xs font-semibold text-yale-blue hover:bg-powder-petal cursor-pointer"
                         >
                           Add Option
                         </button>
@@ -599,23 +599,23 @@ export default function SettingsPage() {
       </div>
       </form>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-md border border-dust-grey bg-light-surface-bright p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-linen border border-dust-grey text-yale-blue">
             <Plug className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="font-headline text-base font-bold text-on-accent">
               Platform Lead Capture Integrations
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-light-on-surface-variant">
               Connect Meta Lead Ads, Google Ads, LinkedIn, WhatsApp, Website forms, Zapier, and API keys in the Integration Hub.
             </p>
           </div>
         </div>
         <Link
           href="/integrations"
-          className="inline-flex items-center gap-1.5 self-start rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start rounded-sm bg-yale-blue px-4 py-2.5 font-label text-xs font-semibold text-white hover:bg-on-accent sm:self-auto transition-colors"
         >
           Open Integration Hub
           <ArrowRight className="h-3.5 w-3.5" />

@@ -60,7 +60,7 @@ export async function sendWebPushToUsers(userIds = [], payload = {}) {
   try {
     const keys = await ensureVapidKeys();
     const subject =
-      process.env.VAPID_SUBJECT || "mailto:support@zokep.com";
+      process.env.VAPID_SUBJECT || "mailto:support@xelsociallead.com";
     webpush.setVapidDetails(subject, keys.publicKey, keys.privateKey);
 
     await connectDB();
@@ -71,10 +71,10 @@ export async function sendWebPushToUsers(userIds = [], payload = {}) {
     if (!subs.length) return;
 
     const message = JSON.stringify({
-      title: payload.title || "ZOKEP CRM Alert",
+      title: payload.title || "XelSociallead CRM Alert",
       body: payload.body || "You have a new update.",
       url: payload.url || "/dashboard",
-      tag: payload.tag || "zokep-crm-alert",
+      tag: payload.tag || "xelsociallead-crm-alert",
     });
 
     await Promise.allSettled(

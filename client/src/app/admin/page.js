@@ -33,6 +33,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { AdminOverviewSkeleton, Skeleton } from "@/components/Skeleton";
+import CrmLogo from "@/components/CrmLogo";
 
 function formatRemaining(expiresAt) {
   if (!expiresAt) return "—";
@@ -292,18 +293,14 @@ export default function SuperAdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-parchment text-light-on-surface flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 md:fixed md:inset-y-0 bg-slate-950 text-slate-200 flex flex-col justify-between border-r border-slate-800">
+      <aside className="w-full md:w-64 md:fixed md:inset-y-0 bg-dark-background text-dark-on-background flex flex-col justify-between border-r border-dark-outline-variant">
         <div>
-          <div className="flex flex-col gap-1.5 px-5 py-4 border-b border-slate-800">
-            <img
-              src="/logo.png"
-              alt="ZOKEP — Capture. Convert. Close"
-              className="h-10 w-auto object-contain self-start brightness-0 invert"
-            />
-            <p className="text-[11px] text-indigo-400 font-semibold">
-              Super Admin Panel
+          <div className="flex flex-col gap-1.5 px-5 py-4 border-b border-dark-outline-variant">
+            <CrmLogo light badgeText="ADMIN" />
+            <p className="text-[11px] font-mono text-fresh-sky font-semibold">
+              Super Admin Console
             </p>
           </div>
 
@@ -316,10 +313,10 @@ export default function SuperAdminDashboard() {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`flex w-full items-center justify-between rounded-sm px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
                     active
-                      ? "bg-indigo-600 text-white"
-                      : "text-slate-400 hover:bg-slate-900 hover:text-white"
+                      ? "bg-yale-blue text-white border border-fresh-sky/40"
+                      : "text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-mint-cream"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -328,10 +325,10 @@ export default function SuperAdminDashboard() {
                   </span>
                   {item.count !== undefined && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      className={`rounded-sm px-2 py-0.5 font-mono text-[11px] font-bold ${
                         active
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-800 text-slate-400"
+                          ? "bg-dark-surface-container text-fresh-sky"
+                          : "bg-dark-surface-container text-dark-on-surface-variant"
                       }`}
                     >
                       {item.count}
@@ -343,11 +340,11 @@ export default function SuperAdminDashboard() {
           </nav>
         </div>
 
-        <div className="border-t border-slate-800 p-4">
+        <div className="border-t border-dark-outline-variant p-4">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-rose-950/50 hover:text-rose-300 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-sm border border-dark-outline-variant bg-dark-surface-container px-3 py-2 text-xs font-semibold text-mint-cream hover:bg-dark-surface-container-high cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -359,31 +356,36 @@ export default function SuperAdminDashboard() {
       <div className="flex-1 md:pl-64 min-w-0">
         <main className="w-full p-4 sm:p-6 space-y-6">
         {/* Top Bar */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-xs">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-md border border-dust-grey bg-light-surface-bright px-5 py-4">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900">
-              {navItems.find((n) => n.id === tab)?.label}
-            </h2>
-            <p className="text-xs text-slate-500">
-              Connected to shared CRM database (universal_lead_crm)
+            <div className="flex items-center gap-2">
+              <h2 className="font-headline text-headline-md text-yale-blue">
+                {navItems.find((n) => n.id === tab)?.label}
+              </h2>
+              <span className="px-2 py-0.5 rounded-sm bg-mint-cream border border-dust-grey font-mono text-[11px] text-success">
+                xelsociallead_crm
+              </span>
+            </div>
+            <p className="text-xs text-light-on-surface-variant">
+              Multi-tenant agency directory, credentials, and plan controls
             </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-light-on-surface-variant" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, email, TXN..."
-                className="w-56 rounded-xl border border-slate-200 bg-slate-50/70 pl-9 pr-3 py-2 text-xs focus:border-indigo-500 focus:bg-white focus:outline-none"
+                className="w-56 rounded-sm border border-dust-grey bg-parchment pl-9 pr-3 py-2 text-xs focus:border-yale-blue focus:outline-none"
               />
             </div>
             <button
               type="button"
               onClick={fetchOverview}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-dust-grey bg-linen px-3.5 py-2 text-xs font-semibold text-yale-blue hover:bg-powder-petal cursor-pointer"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
@@ -392,12 +394,12 @@ export default function SuperAdminDashboard() {
         </div>
 
         {loadError && (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800">
+          <div className="flex items-center justify-between gap-3 rounded-sm border border-[#BA1A1A]/30 bg-[#FFDAD6]/45 px-4 py-3 text-xs font-semibold text-[#BA1A1A]">
             <span>{loadError}</span>
             <button
               type="button"
               onClick={fetchOverview}
-              className="rounded-lg bg-rose-600 px-3 py-1 text-white hover:bg-rose-700 cursor-pointer"
+              className="rounded-sm bg-[#BA1A1A] px-3 py-1 text-white hover:opacity-90 cursor-pointer"
             >
               Retry
             </button>
@@ -405,7 +407,7 @@ export default function SuperAdminDashboard() {
         )}
 
         {toast && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
+          <div className="flex items-center gap-2 rounded-sm border border-[#0F5132]/25 bg-[#E6F4EC] px-4 py-2.5 text-xs font-semibold text-[#0F5132]">
             <CheckCircle2 className="h-4 w-4" />
             {toast}
           </div>
@@ -413,70 +415,70 @@ export default function SuperAdminDashboard() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="font-label text-label-md text-light-on-surface-variant">
                 Total Revenue
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-mint-cream border border-dust-grey text-success">
                 <DollarSign className="h-4 w-4" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900">
+            <p className="mt-2 font-headline text-headline-lg text-yale-blue tabular-nums">
               ${stats.totalRevenue}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-light-on-surface-variant">
               {stats.totalPayments} paid orders
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="font-label text-label-md text-light-on-surface-variant">
                 Paid Subscribers
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-linen border border-dust-grey text-yale-blue">
                 <CreditCard className="h-4 w-4" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900">
+            <p className="mt-2 font-headline text-headline-lg text-yale-blue tabular-nums">
               {stats.paidUsers}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-light-on-surface-variant">
               Out of {stats.totalUsers} total accounts
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="font-label text-label-md text-light-on-surface-variant">
                 Active Demo Users
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-powder-petal border border-dust-grey text-warning">
                 <Clock className="h-4 w-4" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900">
+            <p className="mt-2 font-headline text-headline-lg text-yale-blue tabular-nums">
               {stats.activeDemos}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-light-on-surface-variant">
               {stats.expiredDemos} expired / turned off
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="font-label text-label-md text-light-on-surface-variant">
                 Demo Enquiries
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-almond-silk border border-dust-grey text-yale-blue">
                 <Users className="h-4 w-4" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900">
+            <p className="mt-2 font-headline text-headline-lg text-yale-blue tabular-nums">
               {stats.totalDemoEnquiries}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-light-on-surface-variant">
               2-hour auto-expiring trials
             </p>
           </div>
@@ -489,15 +491,15 @@ export default function SuperAdminDashboard() {
             {/* OVERVIEW TAB */}
             {tab === "overview" && (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5 shadow-xs">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-slate-900">
+                    <h3 className="font-headline text-sm font-bold text-deep-navy">
                       Recent Demo Enquiries
                     </h3>
                     <button
                       type="button"
                       onClick={() => setTab("demos")}
-                      className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                      className="font-label text-xs font-semibold text-yale-blue hover:underline cursor-pointer"
                     >
                       View all →
                     </button>
@@ -506,22 +508,22 @@ export default function SuperAdminDashboard() {
                     {demoEnquiries.slice(0, 5).map((d) => (
                       <div
                         key={d.id}
-                        className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5"
+                        className="flex items-center justify-between rounded-sm border border-dust-grey/70 bg-parchment/60 px-3.5 py-2.5"
                       >
                         <div>
-                          <p className="text-xs font-bold text-slate-900">
+                          <p className="text-xs font-bold text-deep-navy">
                             {d.customerName}{" "}
                             {d.companyName ? `(${d.companyName})` : ""}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-slate-body">
                             {d.email} {d.phone ? `• ${d.phone}` : ""}
                           </p>
                         </div>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                          className={`rounded-sm px-2.5 py-0.5 text-[11px] font-semibold ${
                             d.userActive
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-slate-200 text-slate-600"
+                              ? "bg-[#E6F4EC] text-[#0F5132]"
+                              : "bg-linen text-slate-body"
                           }`}
                         >
                           {d.userActive
@@ -531,22 +533,22 @@ export default function SuperAdminDashboard() {
                       </div>
                     ))}
                     {demoEnquiries.length === 0 && (
-                      <p className="py-6 text-center text-xs text-slate-400">
+                      <p className="py-6 text-center text-xs text-slate-body">
                         No demo enquiries yet.
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5 shadow-xs">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-slate-900">
+                    <h3 className="font-headline text-sm font-bold text-deep-navy">
                       Recent Plan Payments
                     </h3>
                     <button
                       type="button"
                       onClick={() => setTab("payments")}
-                      className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                      className="font-label text-xs font-semibold text-yale-blue hover:underline cursor-pointer"
                     >
                       View all →
                     </button>
@@ -558,24 +560,24 @@ export default function SuperAdminDashboard() {
                       .map((o) => (
                         <div
                           key={o.id}
-                          className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5"
+                          className="flex items-center justify-between rounded-sm border border-dust-grey/70 bg-parchment/60 px-3.5 py-2.5"
                         >
                           <div>
-                            <p className="text-xs font-bold text-slate-900">
+                            <p className="text-xs font-bold text-deep-navy">
                               {o.customerName} — {o.planName} ({o.billingCycle})
                             </p>
-                            <p className="text-[11px] text-slate-500 font-mono">
+                            <p className="text-[11px] text-slate-body font-mono">
                               {o.transactionId} • {o.paymentMethod.toUpperCase()}
                             </p>
                           </div>
-                          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700">
+                          <span className="rounded-sm bg-[#E6F4EC] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#0F5132]">
                             ${o.amount}
                           </span>
                         </div>
                       ))}
                     {orders.filter((o) => o.type === "purchase").length ===
                       0 && (
-                      <p className="py-6 text-center text-xs text-slate-400">
+                      <p className="py-6 text-center text-xs text-slate-body">
                         No paid orders yet.
                       </p>
                     )}
@@ -586,8 +588,8 @@ export default function SuperAdminDashboard() {
 
             {/* ALL USERS TAB */}
             {tab === "users" && (
-              <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4">
+              <div className="rounded-md border border-dust-grey bg-light-surface-bright shadow-xs overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dust-grey/70 p-4">
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       { id: "all", label: "All" },
@@ -600,10 +602,10 @@ export default function SuperAdminDashboard() {
                         key={f.id}
                         type="button"
                         onClick={() => setUserFilter(f.id)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                        className={`rounded-sm px-3 py-1.5 font-label text-xs font-semibold cursor-pointer transition-colors ${
                           userFilter === f.id
-                            ? "bg-indigo-600 text-white"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            ? "bg-yale-blue text-white"
+                            : "bg-linen text-deep-navy hover:bg-powder-petal"
                         }`}
                       >
                         {f.label}
@@ -616,7 +618,7 @@ export default function SuperAdminDashboard() {
                       setAddError("");
                       setAddModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-indigo-700 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-sm bg-yale-blue px-3.5 py-2 font-label text-xs font-bold text-white hover:bg-deep-navy cursor-pointer transition-colors"
                   >
                     <UserPlus className="h-3.5 w-3.5" />
                     Add User
@@ -625,7 +627,7 @@ export default function SuperAdminDashboard() {
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-500 uppercase text-[11px]">
+                    <thead className="bg-linen text-slate-body uppercase font-label text-[11px] border-b border-dust-grey">
                       <tr>
                         <th className="px-4 py-3">User / Company</th>
                         <th className="px-4 py-3">Credentials</th>
@@ -634,31 +636,31 @@ export default function SuperAdminDashboard() {
                         <th className="px-4 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-dust-grey/60">
                       {filteredUsers.map((u) => {
                         const revealed = revealedPass[u.id];
                         return (
-                          <tr key={u.id} className="hover:bg-slate-50/60">
+                          <tr key={u.id} className="hover:bg-parchment/70 transition-colors">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <p className="font-bold text-slate-900">
+                                <p className="font-bold text-deep-navy">
                                   {u.name}
                                 </p>
                                 {u.subUsersCount > 0 && (
-                                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+                                  <span className="rounded-sm bg-almond-silk/45 px-2 py-0.5 text-[10px] font-bold text-yale-blue">
                                     +{u.subUsersCount} sub-user{u.subUsersCount > 1 ? "s" : ""}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-slate-500">
+                              <p className="text-slate-body">
                                 {u.companyName || "—"} {u.phone ? `• ${u.phone}` : ""}
                               </p>
                             </td>
                             <td className="px-4 py-3">
-                              <p className="font-mono text-slate-800">{u.email}</p>
+                              <p className="font-mono text-deep-navy">{u.email}</p>
                               {u.visiblePassword && (
                                 <div className="mt-1 flex items-center gap-1.5">
-                                  <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+                                  <code className="rounded-sm bg-linen px-1.5 py-0.5 font-mono text-[11px] text-deep-navy">
                                     {revealed ? u.visiblePassword : "••••••••"}
                                   </code>
                                   <button
@@ -669,7 +671,7 @@ export default function SuperAdminDashboard() {
                                         [u.id]: !p[u.id],
                                       }))
                                     }
-                                    className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                    className="text-slate-body hover:text-deep-navy cursor-pointer"
                                   >
                                     {revealed ? (
                                       <EyeOff className="h-3.5 w-3.5" />
@@ -682,10 +684,10 @@ export default function SuperAdminDashboard() {
                                     onClick={() =>
                                       copyText(u.visiblePassword, `u-${u.id}`)
                                     }
-                                    className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                    className="text-slate-body hover:text-deep-navy cursor-pointer"
                                   >
                                     {copiedId === `u-${u.id}` ? (
-                                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                                      <Check className="h-3.5 w-3.5 text-[#0F5132]" />
                                     ) : (
                                       <Copy className="h-3.5 w-3.5" />
                                     )}
@@ -704,7 +706,7 @@ export default function SuperAdminDashboard() {
                                     `Updated ${u.email} to ${e.target.value} plan`
                                   )
                                 }
-                                className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold capitalize"
+                                className="rounded-sm border border-dust-grey bg-parchment px-2 py-1 text-xs font-semibold capitalize text-deep-navy focus:border-yale-blue focus:outline-none"
                               >
                                 <option value="free">Free</option>
                                 <option value="demo">Demo</option>
@@ -715,14 +717,14 @@ export default function SuperAdminDashboard() {
                             </td>
                             <td className="px-4 py-3">
                               {u.isActive ? (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">
+                                <span className="inline-flex items-center gap-1 rounded-sm bg-[#E6F4EC] px-2.5 py-0.5 font-semibold text-[#0F5132]">
                                   <CheckCircle2 className="h-3 w-3" />
                                   {u.isDemo
                                     ? formatRemaining(u.demoExpiresAt)
                                     : "Active"}
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 font-semibold text-rose-700">
+                                <span className="inline-flex items-center gap-1 rounded-sm bg-[#FFDAD6]/50 px-2.5 py-0.5 font-semibold text-[#BA1A1A]">
                                   <XCircle className="h-3 w-3" />
                                   {u.isDemo ? "Demo Off" : "Deactivated"}
                                 </span>
@@ -745,7 +747,7 @@ export default function SuperAdminDashboard() {
                                       isActive: u.isActive,
                                     });
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-yale-blue/25 bg-almond-silk/35 px-2.5 py-1 font-semibold text-yale-blue hover:bg-almond-silk/65 cursor-pointer"
                                   title="View Details"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
@@ -766,7 +768,7 @@ export default function SuperAdminDashboard() {
                                       isActive: u.isActive,
                                     });
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-1 font-semibold text-deep-navy hover:bg-linen cursor-pointer"
                                   title="Edit User"
                                 >
                                   <Pencil className="h-3.5 w-3.5" />
@@ -776,7 +778,7 @@ export default function SuperAdminDashboard() {
                                   type="button"
                                   disabled={busyId === u.id}
                                   onClick={() => deleteUser(u.id, u.email)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-semibold text-rose-600 hover:bg-rose-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-[#BA1A1A]/25 bg-[#FFDAD6]/40 px-2.5 py-1 font-semibold text-[#BA1A1A] hover:bg-[#FFDAD6]/75 cursor-pointer"
                                   title="Delete User"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
@@ -795,10 +797,10 @@ export default function SuperAdminDashboard() {
 
             {/* DEMO ENQUIRIES TAB */}
             {tab === "demos" && (
-              <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+              <div className="rounded-md border border-dust-grey bg-light-surface-bright shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-500 uppercase text-[11px]">
+                    <thead className="bg-linen text-slate-body uppercase font-label text-[11px] border-b border-dust-grey">
                       <tr>
                         <th className="px-4 py-3">Lead / Enquiry</th>
                         <th className="px-4 py-3">Company &amp; Phone</th>
@@ -807,37 +809,37 @@ export default function SuperAdminDashboard() {
                         <th className="px-4 py-3 text-right">Controls</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-dust-grey/60">
                       {demoEnquiries.map((d) => (
-                        <tr key={d.id} className="hover:bg-slate-50/60">
+                        <tr key={d.id} className="hover:bg-parchment/70 transition-colors">
                           <td className="px-4 py-3">
-                            <p className="font-bold text-slate-900">
+                            <p className="font-bold text-deep-navy">
                               {d.customerName}
                             </p>
-                            <p className="font-mono text-slate-500">{d.email}</p>
+                            <p className="font-mono text-slate-body">{d.email}</p>
                           </td>
                           <td className="px-4 py-3">
-                            <p className="font-medium text-slate-800">
+                            <p className="font-medium text-deep-navy">
                               {d.companyName || "—"}
                             </p>
-                            <p className="text-slate-500">{d.phone || "—"}</p>
+                            <p className="text-slate-body">{d.phone || "—"}</p>
                           </td>
-                          <td className="px-4 py-3 text-slate-500">
+                          <td className="px-4 py-3 text-slate-body">
                             {d.createdAt
                               ? new Date(d.createdAt).toLocaleString()
                               : "—"}
                           </td>
                           <td className="px-4 py-3">
                             {d.userIsDemo === false ? (
-                              <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">
+                              <span className="rounded-sm bg-almond-silk/45 px-2.5 py-0.5 font-semibold text-yale-blue">
                                 Converted ({d.userPlan})
                               </span>
                             ) : d.userActive ? (
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">
+                              <span className="rounded-sm bg-[#E6F4EC] px-2.5 py-0.5 font-semibold text-[#0F5132]">
                                 Active • {formatRemaining(d.demoExpiresAt)}
                               </span>
                             ) : (
-                              <span className="rounded-full bg-rose-50 px-2.5 py-0.5 font-semibold text-rose-700">
+                              <span className="rounded-sm bg-[#FFDAD6]/50 px-2.5 py-0.5 font-semibold text-[#BA1A1A]">
                                 Expired / Off
                               </span>
                             )}
@@ -851,7 +853,7 @@ export default function SuperAdminDashboard() {
                                     setDrawerUserId(d.userId);
                                     setDrawerMode("view");
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-yale-blue/25 bg-almond-silk/35 px-2.5 py-1 font-semibold text-yale-blue hover:bg-almond-silk/65 cursor-pointer"
                                   title="View Demo User & Sub-Users"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
@@ -867,7 +869,7 @@ export default function SuperAdminDashboard() {
                                       `Extended demo by +2h for ${d.email}`
                                     )
                                   }
-                                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-1 font-semibold text-deep-navy hover:bg-linen cursor-pointer"
                                 >
                                   <PlusCircle className="h-3.5 w-3.5" />
                                   +2h Extend
@@ -883,7 +885,7 @@ export default function SuperAdminDashboard() {
                                         `Turned off demo for ${d.email}`
                                       )
                                     }
-                                    className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 font-semibold text-amber-700 hover:bg-amber-100 cursor-pointer"
+                                    className="inline-flex items-center gap-1 rounded-sm border border-powder-petal bg-powder-petal/35 px-2.5 py-1 font-semibold text-[#8E351A] hover:bg-powder-petal/65 cursor-pointer"
                                   >
                                     <PowerOff className="h-3.5 w-3.5" />
                                     Turn Off
@@ -893,7 +895,7 @@ export default function SuperAdminDashboard() {
                                   type="button"
                                   disabled={busyId === d.userId}
                                   onClick={() => deleteUser(d.userId, d.email)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-semibold text-rose-600 hover:bg-rose-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-[#BA1A1A]/25 bg-[#FFDAD6]/40 px-2.5 py-1 font-semibold text-[#BA1A1A] hover:bg-[#FFDAD6]/75 cursor-pointer"
                                   title="Delete Demo User & All Data"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
@@ -908,7 +910,7 @@ export default function SuperAdminDashboard() {
                         <tr>
                           <td
                             colSpan={5}
-                            className="px-4 py-10 text-center text-slate-400"
+                            className="px-4 py-10 text-center text-slate-body"
                           >
                             No demo enquiries found.
                           </td>
@@ -922,8 +924,8 @@ export default function SuperAdminDashboard() {
 
             {/* PAYMENTS & PLANS TAB */}
             {tab === "payments" && (
-              <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4">
+              <div className="rounded-md border border-dust-grey bg-light-surface-bright shadow-xs overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dust-grey/70 p-4">
                   <div className="flex gap-1.5">
                     {[
                       { id: "all", label: "All Transactions" },
@@ -934,10 +936,10 @@ export default function SuperAdminDashboard() {
                         key={f.id}
                         type="button"
                         onClick={() => setPaymentFilter(f.id)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                        className={`rounded-sm px-3 py-1.5 font-label text-xs font-semibold cursor-pointer transition-colors ${
                           paymentFilter === f.id
-                            ? "bg-indigo-600 text-white"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            ? "bg-yale-blue text-white"
+                            : "bg-linen text-deep-navy hover:bg-powder-petal"
                         }`}
                       >
                         {f.label}
@@ -948,7 +950,7 @@ export default function SuperAdminDashboard() {
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-500 uppercase text-[11px]">
+                    <thead className="bg-linen text-slate-body uppercase font-label text-[11px] border-b border-dust-grey">
                       <tr>
                         <th className="px-4 py-3">Transaction ID</th>
                         <th className="px-4 py-3">Customer</th>
@@ -959,44 +961,44 @@ export default function SuperAdminDashboard() {
                         <th className="px-4 py-3">Date</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-dust-grey/60">
                       {filteredOrders.map((o) => (
-                        <tr key={o.id} className="hover:bg-slate-50/60">
-                          <td className="px-4 py-3 font-mono font-semibold text-slate-800">
+                        <tr key={o.id} className="hover:bg-parchment/70 transition-colors">
+                          <td className="px-4 py-3 font-mono font-semibold text-deep-navy">
                             {o.transactionId}
                           </td>
                           <td className="px-4 py-3">
-                            <p className="font-bold text-slate-900">
+                            <p className="font-bold text-deep-navy">
                               {o.customerName}
                             </p>
-                            <p className="text-slate-500">{o.email}</p>
+                            <p className="text-slate-body">{o.email}</p>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="font-semibold text-slate-800">
+                            <span className="font-semibold text-deep-navy">
                               {o.planName}
                             </span>{" "}
-                            <span className="text-slate-500 capitalize">
+                            <span className="text-slate-body capitalize">
                               ({o.billingCycle})
                             </span>
                           </td>
-                          <td className="px-4 py-3 uppercase text-slate-600 font-semibold">
+                          <td className="px-4 py-3 uppercase text-slate-body font-semibold">
                             {o.paymentMethod}
                           </td>
-                          <td className="px-4 py-3 font-extrabold text-slate-900">
+                          <td className="px-4 py-3 font-mono font-extrabold text-deep-navy">
                             ${o.amount}
                           </td>
                           <td className="px-4 py-3">
                             {o.paymentStatus === "paid" ? (
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">
+                              <span className="rounded-sm bg-[#E6F4EC] px-2.5 py-0.5 font-semibold text-[#0F5132]">
                                 Paid
                               </span>
                             ) : (
-                              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 font-semibold text-amber-700">
+                              <span className="rounded-sm bg-powder-petal/45 px-2.5 py-0.5 font-semibold text-[#8E351A]">
                                 Demo
                               </span>
                             )}
                           </td>
-                          <td className="px-4 py-3 text-slate-500">
+                          <td className="px-4 py-3 text-slate-body">
                             {o.createdAt
                               ? new Date(o.createdAt).toLocaleString()
                               : "—"}
@@ -1029,49 +1031,49 @@ export default function SuperAdminDashboard() {
         return (
           <div className="fixed inset-0 z-50 flex justify-end">
             <div
-              className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+              className="fixed inset-0 bg-on-accent/45 backdrop-blur-xs"
               onClick={() => setDrawerUserId("")}
             />
-            <aside className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-slate-200 bg-white shadow-2xl">
+            <aside className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-dust-grey bg-light-surface-bright shadow-2xl">
               {/* Drawer Header */}
-              <div className="flex items-start justify-between border-b border-slate-100 px-6 py-5">
+              <div className="flex items-start justify-between bg-on-accent px-6 py-5 text-mint-cream">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-extrabold text-slate-900">
+                    <h3 className="font-headline text-lg font-extrabold text-mint-cream">
                       {drawerUser.name}
                     </h3>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      className={`rounded-sm px-2.5 py-0.5 text-[11px] font-bold ${
                         drawerUser.isActive
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-rose-50 text-rose-700"
+                          ? "bg-[#E6F4EC] text-[#0F5132]"
+                          : "bg-[#FFDAD6] text-[#BA1A1A]"
                       }`}
                     >
                       {drawerUser.isActive ? "Active" : "Turned Off"}
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-xs text-slate-500">
+                  <p className="mt-0.5 font-mono text-xs text-almond-silk">
                     {drawerUser.email}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setDrawerUserId("")}
-                  className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                  className="rounded-sm p-1.5 text-almond-silk hover:bg-yale-blue hover:text-white cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Mode Switcher */}
-              <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/70 px-6 py-2.5">
+              <div className="flex items-center gap-2 border-b border-dust-grey bg-linen px-6 py-2.5">
                 <button
                   type="button"
                   onClick={() => setDrawerMode("view")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                  className={`rounded-sm px-3 py-1.5 font-label text-xs font-semibold cursor-pointer ${
                     drawerMode === "view"
-                      ? "bg-white text-indigo-700 shadow-xs border border-slate-200"
-                      : "text-slate-500 hover:text-slate-800"
+                      ? "bg-light-surface-bright text-yale-blue shadow-xs border border-dust-grey"
+                      : "text-slate-body hover:text-deep-navy"
                   }`}
                 >
                   Full Details
@@ -1090,10 +1092,10 @@ export default function SuperAdminDashboard() {
                     });
                     setDrawerMode("edit");
                   }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                  className={`rounded-sm px-3 py-1.5 font-label text-xs font-semibold cursor-pointer ${
                     drawerMode === "edit"
-                      ? "bg-white text-indigo-700 shadow-xs border border-slate-200"
-                      : "text-slate-500 hover:text-slate-800"
+                      ? "bg-light-surface-bright text-yale-blue shadow-xs border border-dust-grey"
+                      : "text-slate-body hover:text-deep-navy"
                   }`}
                 >
                   Edit User
@@ -1101,44 +1103,44 @@ export default function SuperAdminDashboard() {
               </div>
 
               {/* Drawer Body */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto bg-parchment/45 p-6 space-y-6">
                 {drawerMode === "view" ? (
                   <>
                     {/* Profile Grid */}
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                      <div className="rounded-sm border border-dust-grey bg-light-surface-bright p-3">
+                        <p className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-slate-body">
                           <Building2 className="h-3.5 w-3.5" />
                           Company
                         </p>
-                        <p className="mt-1 text-xs font-bold text-slate-900">
+                        <p className="mt-1 text-xs font-bold text-deep-navy">
                           {drawerUser.companyName || "—"}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                      <div className="rounded-sm border border-dust-grey bg-light-surface-bright p-3">
+                        <p className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-slate-body">
                           <Phone className="h-3.5 w-3.5" />
                           Phone
                         </p>
-                        <p className="mt-1 text-xs font-bold text-slate-900">
+                        <p className="mt-1 text-xs font-bold text-deep-navy">
                           {drawerUser.phone || "—"}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                      <div className="rounded-sm border border-dust-grey bg-light-surface-bright p-3">
+                        <p className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-slate-body">
                           <ShieldCheck className="h-3.5 w-3.5" />
                           Plan &amp; Role
                         </p>
-                        <p className="mt-1 text-xs font-bold capitalize text-slate-900">
+                        <p className="mt-1 text-xs font-bold capitalize text-deep-navy">
                           {drawerUser.plan} ({drawerUser.role})
                         </p>
                       </div>
-                      <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                      <div className="rounded-sm border border-dust-grey bg-light-surface-bright p-3">
+                        <p className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-slate-body">
                           <Calendar className="h-3.5 w-3.5" />
                           Joined
                         </p>
-                        <p className="mt-1 text-xs font-bold text-slate-900">
+                        <p className="mt-1 text-xs font-bold text-deep-navy">
                           {drawerUser.createdAt
                             ? new Date(drawerUser.createdAt).toLocaleDateString()
                             : "—"}
@@ -1147,9 +1149,9 @@ export default function SuperAdminDashboard() {
                     </div>
 
                     {/* Credentials Card */}
-                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                    <div className="rounded-md border border-dust-grey bg-linen/70 p-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-slate-900">
+                        <p className="font-headline text-xs font-bold text-deep-navy">
                           CRM Login Credentials
                         </p>
                         <button
@@ -1162,16 +1164,16 @@ export default function SuperAdminDashboard() {
                               `Password reset for ${drawerUser.email}`
                             )
                           }
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-1 text-[11px] font-semibold text-deep-navy hover:bg-linen cursor-pointer"
                         >
                           <KeyRound className="h-3 w-3" />
                           Reset Password
                         </button>
                       </div>
-                      <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 border border-slate-200">
+                      <div className="flex items-center justify-between rounded-sm bg-light-surface-bright px-3 py-2 border border-dust-grey">
                         <div>
-                          <p className="text-[10px] text-slate-500">Email</p>
-                          <p className="font-mono text-xs font-bold text-slate-900">
+                          <p className="text-[10px] text-slate-body">Email</p>
+                          <p className="font-mono text-xs font-bold text-deep-navy">
                             {drawerUser.email}
                           </p>
                         </div>
@@ -1180,19 +1182,19 @@ export default function SuperAdminDashboard() {
                           onClick={() =>
                             copyText(drawerUser.email, "drawer-email")
                           }
-                          className="p-1.5 text-slate-500 hover:text-slate-800 cursor-pointer"
+                          className="p-1.5 text-slate-body hover:text-deep-navy cursor-pointer"
                         >
                           {copiedId === "drawer-email" ? (
-                            <Check className="h-3.5 w-3.5 text-emerald-600" />
+                            <Check className="h-3.5 w-3.5 text-[#0F5132]" />
                           ) : (
                             <Copy className="h-3.5 w-3.5" />
                           )}
                         </button>
                       </div>
-                      <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 border border-slate-200">
+                      <div className="flex items-center justify-between rounded-sm bg-light-surface-bright px-3 py-2 border border-dust-grey">
                         <div>
-                          <p className="text-[10px] text-slate-500">Password</p>
-                          <p className="font-mono text-xs font-bold text-slate-900">
+                          <p className="text-[10px] text-slate-body">Password</p>
+                          <p className="font-mono text-xs font-bold text-deep-navy">
                             {drawerUser.visiblePassword || "Not stored"}
                           </p>
                         </div>
@@ -1205,10 +1207,10 @@ export default function SuperAdminDashboard() {
                                 "drawer-pass"
                               )
                             }
-                            className="p-1.5 text-slate-500 hover:text-slate-800 cursor-pointer"
+                            className="p-1.5 text-slate-body hover:text-deep-navy cursor-pointer"
                           >
                             {copiedId === "drawer-pass" ? (
-                              <Check className="h-3.5 w-3.5 text-emerald-600" />
+                              <Check className="h-3.5 w-3.5 text-[#0F5132]" />
                             ) : (
                               <Copy className="h-3.5 w-3.5" />
                             )}
@@ -1231,10 +1233,10 @@ export default function SuperAdminDashboard() {
                             }`
                           )
                         }
-                        className={`rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+                        className={`rounded-sm px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                           drawerUser.isActive
-                            ? "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
-                            : "border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                            ? "border border-[#BA1A1A]/25 bg-[#FFDAD6]/45 text-[#BA1A1A] hover:bg-[#FFDAD6]/75"
+                            : "border border-[#0F5132]/25 bg-[#E6F4EC] text-[#0F5132] hover:opacity-90"
                         }`}
                       >
                         {drawerUser.isActive
@@ -1253,7 +1255,7 @@ export default function SuperAdminDashboard() {
                               `Extended demo +2h for ${drawerUser.email}`
                             )
                           }
-                          className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-sm border border-yale-blue/25 bg-almond-silk/35 px-3.5 py-2 text-xs font-semibold text-yale-blue hover:bg-almond-silk/65 cursor-pointer"
                         >
                           <PlusCircle className="h-3.5 w-3.5" />
                           Extend Demo +2h
@@ -1263,51 +1265,51 @@ export default function SuperAdminDashboard() {
 
                     {/* User Dashboard Overview */}
                     <div className="space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <h4 className="font-label text-xs font-bold uppercase tracking-wider text-slate-body">
                         User Dashboard Overview
                       </h4>
                       {drawerLoading ? (
-                        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 animate-pulse">
+                        <div className="space-y-3 rounded-sm border border-dust-grey bg-linen/50 p-4 animate-pulse">
                           <div className="grid grid-cols-3 gap-2.5">
-                            <Skeleton className="h-14 w-full rounded-xl" />
-                            <Skeleton className="h-14 w-full rounded-xl" />
-                            <Skeleton className="h-14 w-full rounded-xl" />
+                            <Skeleton className="h-14 w-full rounded-sm" />
+                            <Skeleton className="h-14 w-full rounded-sm" />
+                            <Skeleton className="h-14 w-full rounded-sm" />
                           </div>
-                          <Skeleton className="h-10 w-full rounded-xl" />
-                          <Skeleton className="h-10 w-full rounded-xl" />
+                          <Skeleton className="h-10 w-full rounded-sm" />
+                          <Skeleton className="h-10 w-full rounded-sm" />
                         </div>
                       ) : (
                         <>
                           <div className="grid grid-cols-4 gap-2">
-                            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-center">
-                              <p className="text-base font-extrabold text-slate-900">
+                            <div className="rounded-sm border border-dust-grey bg-light-surface-bright p-2.5 text-center">
+                              <p className="font-mono text-base font-extrabold text-deep-navy">
                                 {drawerDetails?.dashboard?.totalLeads ?? 0}
                               </p>
-                              <p className="text-[10px] font-semibold text-slate-500">
+                              <p className="text-[10px] font-semibold text-slate-body">
                                 Total Leads
                               </p>
                             </div>
-                            <div className="rounded-xl border border-slate-200 bg-emerald-50/60 p-2.5 text-center">
-                              <p className="text-base font-extrabold text-emerald-700">
+                            <div className="rounded-sm border border-dust-grey bg-[#E6F4EC]/70 p-2.5 text-center">
+                              <p className="font-mono text-base font-extrabold text-[#0F5132]">
                                 {drawerDetails?.dashboard?.wonLeads ?? 0}
                               </p>
-                              <p className="text-[10px] font-semibold text-emerald-600">
+                              <p className="text-[10px] font-semibold text-[#0F5132]">
                                 Won
                               </p>
                             </div>
-                            <div className="rounded-xl border border-slate-200 bg-indigo-50/60 p-2.5 text-center">
-                              <p className="text-base font-extrabold text-indigo-700">
+                            <div className="rounded-sm border border-dust-grey bg-almond-silk/40 p-2.5 text-center">
+                              <p className="font-mono text-base font-extrabold text-yale-blue">
                                 {drawerDetails?.dashboard?.openLeads ?? 0}
                               </p>
-                              <p className="text-[10px] font-semibold text-indigo-600">
+                              <p className="text-[10px] font-semibold text-yale-blue">
                                 Open
                               </p>
                             </div>
-                            <div className="rounded-xl border border-slate-200 bg-violet-50/60 p-2.5 text-center">
-                              <p className="text-base font-extrabold text-violet-700">
+                            <div className="rounded-sm border border-dust-grey bg-powder-petal/35 p-2.5 text-center">
+                              <p className="font-mono text-base font-extrabold text-[#8E351A]">
                                 {drawerDetails?.dashboard?.totalActivities ?? 0}
                               </p>
-                              <p className="text-[10px] font-semibold text-violet-600">
+                              <p className="text-[10px] font-semibold text-[#8E351A]">
                                 Activities
                               </p>
                             </div>
@@ -1315,7 +1317,7 @@ export default function SuperAdminDashboard() {
 
                           {/* Sub-Users Created */}
                           <div className="space-y-2 pt-2">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <h4 className="font-label text-xs font-bold uppercase tracking-wider text-slate-body">
                               Sub-Users Created (
                               {drawerDetails?.subUsers?.length ?? 0})
                             </h4>
@@ -1324,16 +1326,16 @@ export default function SuperAdminDashboard() {
                                 {drawerDetails.subUsers.map((sub) => (
                                   <div
                                     key={sub.id}
-                                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs"
+                                    className="flex items-center justify-between rounded-sm border border-dust-grey bg-light-surface-bright px-3.5 py-2.5 text-xs"
                                   >
                                     <div>
-                                      <p className="font-bold text-slate-900">
+                                      <p className="font-bold text-deep-navy">
                                         {sub.name}{" "}
-                                        <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-600">
+                                        <span className="ml-1 rounded-sm bg-linen px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-body">
                                           {sub.role}
                                         </span>
                                       </p>
-                                      <p className="font-mono text-[11px] text-slate-500">
+                                      <p className="font-mono text-[11px] text-slate-body">
                                         {sub.email}
                                         {sub.visiblePassword
                                           ? ` • Pass: ${sub.visiblePassword}`
@@ -1342,10 +1344,10 @@ export default function SuperAdminDashboard() {
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                       <span
-                                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                        className={`rounded-sm px-2 py-0.5 text-[10px] font-bold ${
                                           sub.isActive
-                                            ? "bg-emerald-50 text-emerald-700"
-                                            : "bg-rose-50 text-rose-700"
+                                            ? "bg-[#E6F4EC] text-[#0F5132]"
+                                            : "bg-[#FFDAD6]/50 text-[#BA1A1A]"
                                         }`}
                                       >
                                         {sub.isActive ? "Active" : "Off"}
@@ -1360,7 +1362,7 @@ export default function SuperAdminDashboard() {
                                           );
                                           fetchDrawerDetails(drawerUser.id);
                                         }}
-                                        className="rounded-lg border border-slate-200 px-2 py-1 text-[10px] font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                                        className="rounded-sm border border-dust-grey px-2 py-1 text-[10px] font-semibold text-deep-navy hover:bg-linen cursor-pointer"
                                       >
                                         {sub.isActive ? "Turn Off" : "Activate"}
                                       </button>
@@ -1369,7 +1371,7 @@ export default function SuperAdminDashboard() {
                                 ))}
                               </div>
                             ) : (
-                              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-400">
+                              <p className="rounded-sm border border-dust-grey bg-light-surface-bright p-3 text-center text-xs text-slate-body">
                                 No sub-users created by this account yet.
                               </p>
                             )}
@@ -1377,7 +1379,7 @@ export default function SuperAdminDashboard() {
 
                           {/* Recent Leads in User Workspace */}
                           <div className="space-y-2 pt-2">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <h4 className="font-label text-xs font-bold uppercase tracking-wider text-slate-body">
                               Recent Leads (
                               {drawerDetails?.dashboard?.recentLeads?.length ??
                                 0}
@@ -1390,21 +1392,21 @@ export default function SuperAdminDashboard() {
                                   (lead) => (
                                     <div
                                       key={lead.id}
-                                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs"
+                                      className="flex items-center justify-between rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-xs"
                                     >
                                       <div>
-                                        <p className="font-bold text-slate-900">
+                                        <p className="font-bold text-deep-navy">
                                           {lead.leadCode
                                             ? `${lead.leadCode} • `
                                             : ""}
                                           {lead.name}
                                         </p>
-                                        <p className="text-[11px] text-slate-500">
+                                        <p className="text-[11px] text-slate-body">
                                           {lead.source}{" "}
                                           {lead.phone ? `• ${lead.phone}` : ""}
                                         </p>
                                       </div>
-                                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-700">
+                                      <span className="rounded-sm bg-linen px-2.5 py-0.5 text-[10px] font-bold uppercase text-deep-navy">
                                         {lead.status}
                                       </span>
                                     </div>
@@ -1412,7 +1414,7 @@ export default function SuperAdminDashboard() {
                                 )}
                               </div>
                             ) : (
-                              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-400">
+                              <p className="rounded-sm border border-dust-grey bg-light-surface-bright p-3 text-center text-xs text-slate-body">
                                 No leads in this user&apos;s workspace yet.
                               </p>
                             )}
@@ -1423,7 +1425,7 @@ export default function SuperAdminDashboard() {
 
                     {/* User Orders & Payment History */}
                     <div className="space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <h4 className="font-label text-xs font-bold uppercase tracking-wider text-slate-body">
                         Payments &amp; Demo History ({userOrders.length})
                       </h4>
                       {userOrders.length > 0 ? (
@@ -1431,13 +1433,13 @@ export default function SuperAdminDashboard() {
                           {userOrders.map((ord) => (
                             <div
                               key={ord.id}
-                              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs"
+                              className="flex items-center justify-between rounded-sm border border-dust-grey bg-light-surface-bright px-3.5 py-2.5 text-xs"
                             >
                               <div>
-                                <p className="font-bold text-slate-900">
+                                <p className="font-bold text-deep-navy">
                                   {ord.planName} ({ord.billingCycle})
                                 </p>
-                                <p className="font-mono text-[11px] text-slate-500">
+                                <p className="font-mono text-[11px] text-slate-body">
                                   {ord.transactionId} •{" "}
                                   {ord.createdAt
                                     ? new Date(ord.createdAt).toLocaleString()
@@ -1445,10 +1447,10 @@ export default function SuperAdminDashboard() {
                                 </p>
                               </div>
                               <span
-                                className={`rounded-full px-2.5 py-0.5 font-bold ${
+                                className={`rounded-sm px-2.5 py-0.5 font-mono font-bold ${
                                   ord.paymentStatus === "paid"
-                                    ? "bg-emerald-50 text-emerald-700"
-                                    : "bg-amber-50 text-amber-700"
+                                    ? "bg-[#E6F4EC] text-[#0F5132]"
+                                    : "bg-powder-petal/45 text-[#8E351A]"
                                 }`}
                               >
                                 {ord.paymentStatus === "paid"
@@ -1459,7 +1461,7 @@ export default function SuperAdminDashboard() {
                           ))}
                         </div>
                       ) : (
-                        <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-400">
+                        <p className="rounded-sm border border-dust-grey bg-light-surface-bright p-4 text-center text-xs text-slate-body">
                           No orders or demo records linked to this user.
                         </p>
                       )}
@@ -1476,10 +1478,10 @@ export default function SuperAdminDashboard() {
                       );
                       setDrawerMode("view");
                     }}
-                    className="space-y-4"
+                    className="space-y-4 rounded-md border border-dust-grey bg-light-surface-bright p-4"
                   >
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
                         Full Name
                       </label>
                       <input
@@ -1489,11 +1491,11 @@ export default function SuperAdminDashboard() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, name: e.target.value })
                         }
-                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
                         Phone Number
                       </label>
                       <input
@@ -1502,11 +1504,11 @@ export default function SuperAdminDashboard() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, phone: e.target.value })
                         }
-                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
                         Company Name
                       </label>
                       <input
@@ -1518,13 +1520,13 @@ export default function SuperAdminDashboard() {
                             companyName: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="mb-1 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
                           Role
                         </label>
                         <select
@@ -1532,7 +1534,7 @@ export default function SuperAdminDashboard() {
                           onChange={(e) =>
                             setEditForm({ ...editForm, role: e.target.value })
                           }
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                          className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
                         >
                           <option value="admin">Admin</option>
                           <option value="manager">Manager</option>
@@ -1541,7 +1543,7 @@ export default function SuperAdminDashboard() {
                         </select>
                       </div>
                       <div>
-                        <label className="mb-1 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
                           Plan
                         </label>
                         <select
@@ -1549,7 +1551,7 @@ export default function SuperAdminDashboard() {
                           onChange={(e) =>
                             setEditForm({ ...editForm, plan: e.target.value })
                           }
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                          className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
                         >
                           <option value="free">Free</option>
                           <option value="demo">Demo</option>
@@ -1560,7 +1562,7 @@ export default function SuperAdminDashboard() {
                       </div>
                     </div>
 
-                    <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <label className="flex items-center gap-2.5 rounded-sm border border-dust-grey bg-linen px-3.5 py-2.5 text-xs font-semibold text-deep-navy cursor-pointer">
                       <input
                         type="checkbox"
                         checked={editForm.isActive}
@@ -1570,7 +1572,7 @@ export default function SuperAdminDashboard() {
                             isActive: e.target.checked,
                           })
                         }
-                        className="h-4 w-4 rounded text-indigo-600"
+                        className="h-4 w-4 rounded accent-yale-blue"
                       />
                       Account Active (can sign in to CRM)
                     </label>
@@ -1578,7 +1580,7 @@ export default function SuperAdminDashboard() {
                     <button
                       type="submit"
                       disabled={busyId === drawerUser.id}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
+                      className="flex w-full items-center justify-center gap-2 rounded-sm bg-yale-blue px-4 py-2.5 font-label text-sm font-bold text-white hover:bg-deep-navy disabled:opacity-60 cursor-pointer transition-colors"
                     >
                       <Save className="h-4 w-4" />
                       {busyId === drawerUser.id ? "Saving..." : "Save Changes"}
@@ -1593,191 +1595,194 @@ export default function SuperAdminDashboard() {
 
       {/* Add User Manually Modal */}
       {addModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setAddModalOpen(false)}
-              className="absolute right-4 top-4 rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <div className="mb-4">
-              <h3 className="text-lg font-extrabold text-slate-900">
-                Add User Manually
-              </h3>
-              <p className="text-xs text-slate-500">
-                Create a CRM user account with custom credentials and plan.
-              </p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-accent/55 p-4 backdrop-blur-xs">
+          <div className="relative w-full max-w-lg overflow-hidden rounded-md border border-dust-grey bg-light-surface-bright shadow-2xl">
+            <div className="flex items-start justify-between bg-on-accent px-6 py-4 text-mint-cream">
+              <div>
+                <h3 className="font-headline text-lg font-extrabold text-mint-cream">
+                  Add User Manually
+                </h3>
+                <p className="text-xs text-almond-silk">
+                  Create a CRM user account with custom credentials and plan.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAddModalOpen(false)}
+                className="rounded-sm p-1.5 text-almond-silk hover:bg-yale-blue hover:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
 
-            {addError && (
-              <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-medium text-rose-700">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                {addError}
-              </div>
-            )}
+            <div className="p-6">
+              {addError && (
+                <div className="mb-4 flex items-center gap-2 rounded-sm border border-[#BA1A1A]/30 bg-[#FFDAD6]/45 px-3 py-2.5 text-xs font-medium text-[#BA1A1A]">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {addError}
+                </div>
+              )}
 
-            <form onSubmit={handleAddUser} className="space-y-3.5">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <form onSubmit={handleAddUser} className="space-y-3.5">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Rohit Vala"
+                      value={addForm.name}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, name: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Phone Number
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="+91 98765 43210"
+                      value={addForm.phone}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, phone: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="user@company.com"
+                      value={addForm.email}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, email: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Password (optional)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Auto-generated if blank"
+                      value={addForm.password}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, password: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Full Name *
+                  <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                    Company Name
                   </label>
                   <input
                     type="text"
-                    required
-                    placeholder="Rohit Vala"
-                    value={addForm.name}
+                    placeholder="Acme Revenue Co."
+                    value={addForm.companyName}
                     onChange={(e) =>
-                      setAddForm({ ...addForm, name: e.target.value })
+                      setAddForm({ ...addForm, companyName: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Phone Number
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="+91 98765 43210"
-                    value={addForm.phone}
-                    onChange={(e) =>
-                      setAddForm({ ...addForm, phone: e.target.value })
-                    }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-              </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="user@company.com"
-                    value={addForm.email}
-                    onChange={(e) =>
-                      setAddForm({ ...addForm, email: e.target.value })
-                    }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                  />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Role
+                    </label>
+                    <select
+                      value={addForm.role}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, role: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
+                    >
+                      <option value="admin">Admin</option>
+                      <option value="manager">Manager</option>
+                      <option value="agent">Agent</option>
+                      <option value="viewer">Viewer</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Plan
+                    </label>
+                    <select
+                      value={addForm.plan}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, plan: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy focus:border-yale-blue focus:bg-white focus:outline-none"
+                    >
+                      <option value="free">Free</option>
+                      <option value="demo">Demo (2 Hours)</option>
+                      <option value="starter">Starter ($19/mo)</option>
+                      <option value="growth">Growth ($49/mo)</option>
+                      <option value="enterprise">Enterprise ($99/mo)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-label text-xs font-semibold text-deep-navy">
+                      Billing Cycle
+                    </label>
+                    <select
+                      disabled={
+                        !["starter", "growth", "enterprise"].includes(
+                          addForm.plan
+                        )
+                      }
+                      value={addForm.billingCycle}
+                      onChange={(e) =>
+                        setAddForm({ ...addForm, billingCycle: e.target.value })
+                      }
+                      className="w-full rounded-sm border border-dust-grey bg-parchment/40 px-3 py-2 text-sm text-deep-navy disabled:opacity-50 focus:border-yale-blue focus:bg-white focus:outline-none"
+                    >
+                      <option value="monthly">Monthly</option>
+                      <option value="annual">Annual</option>
+                    </select>
+                  </div>
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Password (optional)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Auto-generated if blank"
-                    value={addForm.password}
-                    onChange={(e) =>
-                      setAddForm({ ...addForm, password: e.target.value })
-                    }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-              </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Company Name
+                <label className="flex items-center gap-2.5 rounded-sm border border-dust-grey bg-linen px-3.5 py-2.5 text-xs font-semibold text-deep-navy cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={addForm.isActive}
+                    onChange={(e) =>
+                      setAddForm({ ...addForm, isActive: e.target.checked })
+                    }
+                    className="h-4 w-4 rounded accent-yale-blue"
+                  />
+                  Account Active immediately
                 </label>
-                <input
-                  type="text"
-                  placeholder="Kurm Infotech"
-                  value={addForm.companyName}
-                  onChange={(e) =>
-                    setAddForm({ ...addForm, companyName: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                />
-              </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Role
-                  </label>
-                  <select
-                    value={addForm.role}
-                    onChange={(e) =>
-                      setAddForm({ ...addForm, role: e.target.value })
-                    }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                  >
-                    <option value="admin">Admin</option>
-                    <option value="manager">Manager</option>
-                    <option value="agent">Agent</option>
-                    <option value="viewer">Viewer</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Plan
-                  </label>
-                  <select
-                    value={addForm.plan}
-                    onChange={(e) =>
-                      setAddForm({ ...addForm, plan: e.target.value })
-                    }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                  >
-                    <option value="free">Free</option>
-                    <option value="demo">Demo (2 Hours)</option>
-                    <option value="starter">Starter ($19/mo)</option>
-                    <option value="growth">Growth ($49/mo)</option>
-                    <option value="enterprise">Enterprise ($99/mo)</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Billing Cycle
-                  </label>
-                  <select
-                    disabled={
-                      !["starter", "growth", "enterprise"].includes(
-                        addForm.plan
-                      )
-                    }
-                    value={addForm.billingCycle}
-                    onChange={(e) =>
-                      setAddForm({ ...addForm, billingCycle: e.target.value })
-                    }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm disabled:opacity-50 focus:border-indigo-500 focus:outline-none"
-                  >
-                    <option value="monthly">Monthly</option>
-                    <option value="annual">Annual</option>
-                  </select>
-                </div>
-              </div>
-
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={addForm.isActive}
-                  onChange={(e) =>
-                    setAddForm({ ...addForm, isActive: e.target.checked })
-                  }
-                  className="h-4 w-4 rounded text-indigo-600"
-                />
-                Account Active immediately
-              </label>
-
-              <button
-                type="submit"
-                disabled={addLoading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
-              >
-                <UserPlus className="h-4 w-4" />
-                {addLoading ? "Creating User..." : "Create User"}
-              </button>
-            </form>
+                <button
+                  type="submit"
+                  disabled={addLoading}
+                  className="flex w-full items-center justify-center gap-2 rounded-sm bg-yale-blue px-4 py-2.5 font-label text-sm font-bold text-white hover:bg-deep-navy disabled:opacity-60 cursor-pointer transition-colors"
+                >
+                  <UserPlus className="h-4 w-4" />
+                  {addLoading ? "Creating User..." : "Create User"}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       )}

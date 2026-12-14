@@ -151,7 +151,7 @@ export async function createNotifications({
     title,
     body: message,
     url: leadId ? `/leads/${leadId}` : "/dashboard",
-    tag: `zokep-${type}-${leadId || "general"}`,
+    tag: `xelsociallead-${type}-${leadId || "general"}`,
   }).catch(() => {});
 }
 

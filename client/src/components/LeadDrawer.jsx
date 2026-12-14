@@ -268,45 +268,46 @@ export default function LeadDrawer({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+        className={`fixed inset-0 bg-dark-background/60 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
           animateIn ? "opacity-100" : "opacity-0"
         }`}
       />
 
       {/* Right Side Panel */}
       <aside
-        className={`relative z-10 flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl border-l border-slate-200 transition-transform duration-300 ease-out ${
+        className={`relative z-10 flex h-full w-full max-w-3xl flex-col bg-light-surface-bright shadow-2xl border-l border-dust-grey transition-transform duration-300 ease-out ${
           animateIn ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Drawer Header */}
-        <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-3.5 sm:px-6 sm:py-4 bg-slate-50/70">
+        <div className="flex flex-col gap-3 border-b border-dark-outline-variant px-4 py-3.5 sm:px-6 sm:py-4 bg-on-accent text-white">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                <span className="rounded-sm bg-white/15 px-2 py-0.5 font-mono text-[11px] font-bold text-fresh-sky">
                   {lead?.leadCode || "LEAD"}
                 </span>
                 {statusObj && (
                   <span
                     style={{
-                      backgroundColor: `${statusObj.color}18`,
-                      color: statusObj.color,
+                      backgroundColor: `${statusObj.color}28`,
+                      color: "#FFFFFF",
+                      borderColor: `${statusObj.color}70`,
                     }}
-                    className="rounded-md px-2 py-0.5 text-[11px] font-semibold"
+                    className="rounded-sm border px-2 py-0.5 font-label text-[11px] font-semibold"
                   >
                     {statusObj.label}
                   </span>
                 )}
               </div>
-              <h2 className="mt-1 truncate text-lg font-bold text-slate-900">
+              <h2 className="mt-1 truncate font-headline text-lg font-bold text-white">
                 {loading ? "Loading..." : lead?.name || "Lead Details"}
               </h2>
             </div>
 
             <button
               onClick={onClose}
-              className="shrink-0 rounded-xl p-2 text-slate-400 hover:bg-slate-200/60 hover:text-slate-700 transition-colors cursor-pointer"
+              className="shrink-0 rounded-sm p-2 text-fresh-sky hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               aria-label="Close panel"
             >
               <X className="h-5 w-5" />
@@ -318,7 +319,7 @@ export default function LeadDrawer({
               <button
                 type="button"
                 onClick={() => setStatusModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-powder-petal px-3 py-1.5 font-label text-xs font-semibold text-on-accent hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap"
               >
                 <CalendarClock className="h-3.5 w-3.5 shrink-0" />
                 Status &amp; Follow-up
@@ -327,9 +328,9 @@ export default function LeadDrawer({
                 <button
                   type="button"
                   onClick={() => setMode("view")}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 font-label text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Eye className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                  <Eye className="h-3.5 w-3.5 shrink-0 text-fresh-sky" />
                   Details
                 </button>
               )}
@@ -337,9 +338,9 @@ export default function LeadDrawer({
                 <button
                   type="button"
                   onClick={() => setMode("history")}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 font-label text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <CalendarClock className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                  <CalendarClock className="h-3.5 w-3.5 shrink-0 text-fresh-sky" />
                   History
                 </button>
               )}
@@ -347,9 +348,9 @@ export default function LeadDrawer({
                 <button
                   type="button"
                   onClick={() => setMode("edit")}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 font-label text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Pencil className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                  <Pencil className="h-3.5 w-3.5 shrink-0 text-powder-petal" />
                   Edit
                 </button>
               )}
@@ -358,23 +359,23 @@ export default function LeadDrawer({
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className="flex-1 overflow-y-auto bg-parchment/50 p-4 sm:p-6">
           {loading ? (
-            <div className="space-y-4 animate-pulse">
-              <div className="h-24 rounded-2xl bg-slate-100" />
-              <div className="h-40 rounded-2xl bg-slate-100" />
+            <div className="space-y-4">
+              <div className="h-24 rounded-md skeleton-shimmer" />
+              <div className="h-40 rounded-md skeleton-shimmer" />
             </div>
           ) : mode === "edit" ? (
             <form onSubmit={handleSave} className="space-y-4">
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+                <div className="rounded-sm border border-light-error/40 bg-light-error-container px-4 py-2.5 text-sm font-medium text-light-error">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Full Name *
                   </label>
                   <input
@@ -382,11 +383,11 @@ export default function LeadDrawer({
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Email
                   </label>
                   <input
@@ -395,11 +396,11 @@ export default function LeadDrawer({
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Phone
                   </label>
                   <input
@@ -408,11 +409,11 @@ export default function LeadDrawer({
                     onChange={(e) =>
                       setForm({ ...form, phone: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Company
                   </label>
                   <input
@@ -421,11 +422,11 @@ export default function LeadDrawer({
                     onChange={(e) =>
                       setForm({ ...form, company: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Status
                   </label>
                   <LuxurySelect
@@ -439,7 +440,7 @@ export default function LeadDrawer({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Source
                   </label>
                   <LuxurySelect
@@ -449,22 +450,22 @@ export default function LeadDrawer({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Priority
                   </label>
                   <LuxurySelect
                     value={form.priority}
                     onChange={(val) => setForm({ ...form, priority: val })}
                     options={[
-                      { value: "low", label: "Low", color: "#10b981" },
-                      { value: "medium", label: "Medium", color: "#f59e0b" },
-                      { value: "high", label: "High", color: "#f43f5e" },
-                      { value: "urgent", label: "Urgent", color: "#dc2626" },
+                      { value: "low", label: "Low", color: "#0F5132" },
+                      { value: "medium", label: "Medium", color: "#1E4D6B" },
+                      { value: "high", label: "High", color: "#9A3412" },
+                      { value: "urgent", label: "Urgent", color: "#BA1A1A" },
                     ]}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Next Follow-up (Date &amp; Time)
                   </label>
                   <input
@@ -473,12 +474,12 @@ export default function LeadDrawer({
                     onChange={(e) =>
                       setForm({ ...form, nextFollowUp: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none"
                   />
                 </div>
                 {canAssign && (
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                       Assigned To
                     </label>
                     <LuxurySelect
@@ -499,14 +500,14 @@ export default function LeadDrawer({
               </div>
 
               {settings?.customFields?.length > 0 && (
-                <div className="border-t border-slate-100 pt-4 space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="border-t border-light-outline-variant pt-4 space-y-3">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-yale-blue">
                     Custom Fields
                   </p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {settings.customFields.map((cf) => (
                       <div key={cf.key}>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                           {cf.label}
                         </label>
                         {cf.type === "select" ? (
@@ -543,7 +544,7 @@ export default function LeadDrawer({
                                 },
                               })
                             }
-                            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                            className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none"
                           />
                         )}
                       </div>
@@ -553,7 +554,7 @@ export default function LeadDrawer({
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                   Notes / Summary
                 </label>
                 <textarea
@@ -562,22 +563,22 @@ export default function LeadDrawer({
                   onChange={(e) =>
                     setForm({ ...form, notesSummary: e.target.value })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-light-outline-variant">
                 <button
                   type="button"
                   onClick={() => setMode("view")}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-sm border border-dust-grey bg-light-surface-bright px-4 py-2 font-label text-sm font-medium text-on-accent hover:bg-linen cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-yale-blue px-5 py-2 font-label text-sm font-semibold text-white hover:bg-on-accent disabled:opacity-60 cursor-pointer transition-colors"
                 >
                   <Save className="h-4 w-4" />
                   {saving ? "Saving..." : "Save Changes"}
@@ -588,29 +589,29 @@ export default function LeadDrawer({
             lead && (
               <div className="space-y-6">
                 {/* Summary Card (Lead Details Only) */}
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-3 text-sm">
+                <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5 space-y-3 text-sm">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <span className="text-xs text-slate-500">Source</span>
-                      <p className="font-semibold text-slate-900">
+                      <span className="font-label text-xs text-light-on-surface-variant">Source</span>
+                      <p className="font-semibold text-on-accent">
                         {lead.source || "Website"}
                       </p>
                     </div>
                     <div>
-                      <span className="text-xs text-slate-500">Priority</span>
-                      <p className="font-semibold capitalize text-slate-900">
+                      <span className="font-label text-xs text-light-on-surface-variant">Priority</span>
+                      <p className="font-semibold capitalize text-on-accent">
                         {lead.priority}
                       </p>
                     </div>
                     <div>
-                      <span className="text-xs text-slate-500">Assigned To</span>
-                      <p className="font-semibold text-slate-900">
+                      <span className="font-label text-xs text-light-on-surface-variant">Assigned To</span>
+                      <p className="font-semibold text-on-accent">
                         {lead.assignedTo?.name || "Unassigned"}
                       </p>
                     </div>
                     <div>
-                      <span className="text-xs text-slate-500">Follow-up</span>
-                      <p className="font-semibold text-slate-900">
+                      <span className="font-label text-xs text-light-on-surface-variant">Follow-up</span>
+                      <p className="font-mono text-xs font-semibold text-yale-blue">
                         {lead.nextFollowUp
                           ? new Date(lead.nextFollowUp).toLocaleString("en-US", {
                               month: "short",
@@ -622,10 +623,10 @@ export default function LeadDrawer({
                       </p>
                     </div>
                     <div className="col-span-2">
-                      <span className="text-xs text-slate-500">
+                      <span className="font-label text-xs text-light-on-surface-variant">
                         Created Date &amp; Time
                       </span>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-mono text-xs font-semibold text-on-accent">
                         {lead.createdAt
                           ? new Date(lead.createdAt).toLocaleString("en-US", {
                               month: "short",
@@ -639,27 +640,27 @@ export default function LeadDrawer({
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-200/70 pt-3 space-y-2">
+                  <div className="border-t border-light-outline-variant pt-3 space-y-2">
                     {lead.email && (
-                      <div className="flex items-center gap-2 text-slate-700">
-                        <Mail className="h-4 w-4 text-slate-400" />
+                      <div className="flex items-center gap-2 text-on-accent">
+                        <Mail className="h-4 w-4 text-vibrant-blue" />
                         <span>{lead.email}</span>
                       </div>
                     )}
                     {lead.phone && (
-                      <div className="flex items-center gap-2 text-slate-700">
-                        <Phone className="h-4 w-4 text-slate-400" />
+                      <div className="flex items-center gap-2 font-mono text-xs text-on-accent">
+                        <Phone className="h-4 w-4 text-vibrant-blue" />
                         <span>{lead.phone}</span>
                       </div>
                     )}
                     {lead.company && (
-                      <div className="flex items-center gap-2 text-slate-700">
-                        <Building2 className="h-4 w-4 text-slate-400" />
+                      <div className="flex items-center gap-2 text-on-accent">
+                        <Building2 className="h-4 w-4 text-vibrant-blue" />
                         <span>{lead.company}</span>
                       </div>
                     )}
                     {lead.nextFollowUp && (
-                      <div className="flex items-center gap-2 text-amber-700 text-xs font-semibold pt-1">
+                      <div className="flex items-center gap-2 text-warning text-xs font-semibold pt-1">
                         <CalendarClock className="h-4 w-4" />
                         Scheduled follow-up:{" "}
                         {new Date(lead.nextFollowUp).toLocaleString("en-US", {
@@ -674,11 +675,11 @@ export default function LeadDrawer({
                   </div>
 
                   {lead.notesSummary && (
-                    <div className="border-t border-slate-200/70 pt-3">
-                      <span className="text-xs font-semibold text-slate-500">
+                    <div className="border-t border-light-outline-variant pt-3">
+                      <span className="font-label text-xs font-semibold text-light-on-surface-variant">
                         Notes
                       </span>
-                      <p className="mt-1 text-sm text-slate-700 whitespace-pre-wrap">
+                      <p className="mt-1 text-sm text-on-accent whitespace-pre-wrap">
                         {lead.notesSummary}
                       </p>
                     </div>
@@ -691,7 +692,7 @@ export default function LeadDrawer({
               <div className="space-y-6">
                 {/* Unified History & Quick Remark Logger (History Mode Only) */}
                 <div ref={historyRef} className="space-y-4">
-                  <div className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 pb-3 sm:flex-wrap">
+                  <div className="flex items-center gap-1.5 overflow-x-auto border-b border-dust-grey pb-3 sm:flex-wrap">
                     {[
                       { id: "all", label: "All History" },
                       { id: "note", label: "Remarks / Notes" },
@@ -709,18 +710,18 @@ export default function LeadDrawer({
                           key={tab.id}
                           type="button"
                           onClick={() => setHistoryFilter(tab.id)}
-                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm px-3 py-1.5 font-label text-xs font-semibold transition-colors cursor-pointer ${
                             active
-                              ? "bg-indigo-600 text-white shadow-xs"
-                              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                              ? "bg-yale-blue text-white shadow-xs"
+                              : "bg-linen border border-dust-grey text-on-accent hover:bg-powder-petal/45"
                           }`}
                         >
                           <span>{tab.label}</span>
                           <span
-                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                            className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                               active
                                 ? "bg-white/20 text-white"
-                                : "bg-white text-slate-600"
+                                : "bg-light-surface-bright text-yale-blue"
                             }`}
                           >
                             {count}
@@ -731,7 +732,7 @@ export default function LeadDrawer({
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 mb-3">
+                    <h3 className="font-headline text-sm font-bold text-yale-blue mb-3">
                       {historyFilter === "all"
                         ? "Complete Lead History"
                         : `${historyFilter.replace("_", " ")} History`}
@@ -743,7 +744,7 @@ export default function LeadDrawer({
 
                       if (filteredActivities.length === 0) {
                         return (
-                          <p className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs text-slate-500">
+                          <p className="rounded-sm border border-dashed border-dust-grey bg-light-surface-bright py-6 text-center text-xs text-light-on-surface-variant">
                             No history entries yet.
                           </p>
                         );
@@ -778,18 +779,18 @@ export default function LeadDrawer({
                             return (
                               <div
                                 key={act.id}
-                                className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3.5"
+                                className="flex gap-3 rounded-sm border border-dust-grey bg-light-surface-bright p-3.5"
                               >
-                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-linen border border-dust-grey text-yale-blue">
                                   <Icon className="h-3.5 w-3.5" />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-start justify-between gap-2">
                                     <div className="min-w-0">
-                                      <p className="text-xs font-semibold text-slate-800 truncate">
+                                      <p className="font-label text-xs font-semibold text-on-accent truncate">
                                         {act.user?.name || "System"}
                                       </p>
-                                      <p className="text-[11px] capitalize text-slate-400">
+                                      <p className="font-mono text-[11px] capitalize text-light-on-surface-variant">
                                         {act.type.replace("_", " ")} ·{" "}
                                         {new Date(
                                           act.createdAt
@@ -812,7 +813,7 @@ export default function LeadDrawer({
                                                 extractedRemark || ""
                                               );
                                             }}
-                                            className="rounded-md p-1 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 transition-colors cursor-pointer"
+                                            className="rounded-sm p-1 text-light-on-surface-variant hover:bg-linen hover:text-yale-blue transition-colors cursor-pointer"
                                             title="Edit entry"
                                           >
                                             <Pencil className="h-3.5 w-3.5" />
@@ -822,7 +823,7 @@ export default function LeadDrawer({
                                             onClick={() =>
                                               handleDeleteActivity(act.id)
                                             }
-                                            className="rounded-md p-1 text-rose-500 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                                            className="rounded-sm p-1 text-[#BA1A1A] hover:bg-[#FFDAD6] transition-colors cursor-pointer"
                                             title="Delete entry"
                                           >
                                             <Trash2 className="h-3.5 w-3.5" />
@@ -841,26 +842,26 @@ export default function LeadDrawer({
                                         act.meta?.toStatus && (
                                           <span className="inline-flex items-center gap-1 text-[11px] font-semibold">
                                             <span
-                                              className="rounded-md px-1.5 py-0.5"
+                                              className="rounded-xs px-1.5 py-0.5"
                                               style={{
                                                 backgroundColor: `${
-                                                  fromSt?.color || "#94a3b8"
+                                                  fromSt?.color || "#619DC6"
                                                 }1a`,
                                                 color:
-                                                  fromSt?.color || "#475569",
+                                                  fromSt?.color || "#1E4D6B",
                                               }}
                                             >
                                               {fromSt?.label ||
                                                 act.meta.fromStatus}
                                             </span>
-                                            <ArrowRight className="h-3 w-3 text-slate-400" />
+                                            <ArrowRight className="h-3 w-3 text-vibrant-blue" />
                                             <span
-                                              className="rounded-md px-1.5 py-0.5"
+                                              className="rounded-xs px-1.5 py-0.5"
                                               style={{
                                                 backgroundColor: `${
-                                                  toSt?.color || "#6366f1"
+                                                  toSt?.color || "#1E4D6B"
                                                 }1a`,
-                                                color: toSt?.color || "#4f46e5",
+                                                color: toSt?.color || "#1E4D6B",
                                               }}
                                             >
                                               {toSt?.label || act.meta.toStatus}
@@ -869,7 +870,7 @@ export default function LeadDrawer({
                                         )}
 
                                       {act.meta?.channel && (
-                                        <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold capitalize text-indigo-700">
+                                        <span className="inline-flex items-center rounded-xs bg-linen border border-dust-grey px-2 py-0.5 font-label text-[11px] font-semibold capitalize text-yale-blue">
                                           {act.meta.channel === "chat"
                                             ? "Chat / WhatsApp"
                                             : act.meta.channel}
@@ -877,7 +878,7 @@ export default function LeadDrawer({
                                       )}
 
                                       {act.meta?.nextFollowUp && (
-                                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
+                                        <span className="inline-flex items-center gap-1 rounded-xs bg-powder-petal/45 px-2 py-0.5 font-mono text-[11px] font-semibold text-on-accent">
                                           <CalendarClock className="h-3 w-3" />
                                           Follow-up:{" "}
                                           {new Date(
@@ -902,7 +903,7 @@ export default function LeadDrawer({
                                           setEditingActContent(e.target.value)
                                         }
                                         placeholder="Enter remark..."
-                                        className="w-full rounded-lg border border-indigo-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none"
+                                        className="w-full rounded-sm border border-yale-blue bg-parchment px-2.5 py-1.5 text-xs text-on-accent focus:outline-none"
                                       />
                                       <div className="flex justify-end gap-1.5">
                                         <button
@@ -911,7 +912,7 @@ export default function LeadDrawer({
                                             setEditingActId(null);
                                             setEditingActContent("");
                                           }}
-                                          className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                                          className="rounded-sm border border-dust-grey px-2.5 py-1 font-label text-[11px] font-semibold text-on-accent hover:bg-linen cursor-pointer"
                                         >
                                           Cancel
                                         </button>
@@ -924,7 +925,7 @@ export default function LeadDrawer({
                                           onClick={() =>
                                             handleSaveEditActivity(act.id)
                                           }
-                                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                                          className="inline-flex items-center gap-1 rounded-sm bg-yale-blue px-2.5 py-1 font-label text-[11px] font-semibold text-white hover:bg-on-accent disabled:opacity-50 cursor-pointer"
                                         >
                                           <Check className="h-3 w-3" />
                                           {savingActEdit ? "Saving..." : "Save"}
@@ -932,10 +933,10 @@ export default function LeadDrawer({
                                       </div>
                                     </div>
                                   ) : extractedRemark ? (
-                                    <p className="mt-1.5 text-xs text-slate-700 whitespace-pre-wrap">
+                                    <p className="mt-1.5 text-xs text-on-accent whitespace-pre-wrap">
                                       {(act.type === "status_change" ||
                                         act.meta?.isFollowUp) && (
-                                        <span className="font-semibold text-slate-900">
+                                        <span className="font-semibold text-yale-blue">
                                           Remark:{" "}
                                         </span>
                                       )}

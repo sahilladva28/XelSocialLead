@@ -103,16 +103,16 @@ export default function StatusFollowUpModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-0 sm:p-4">
-      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-slate-200 bg-white shadow-2xl">
-        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-slate-200 sm:hidden" />
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-background/60 backdrop-blur-[2px] p-0 sm:p-4">
+      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-md sm:rounded-md border border-dust-grey bg-light-surface-bright shadow-2xl">
+        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-dust-grey sm:hidden" />
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between border-b border-dark-outline-variant bg-on-accent text-white px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-slate-900 truncate">
+            <h2 className="font-headline text-base font-bold text-white truncate">
               Update Status &amp; Follow-up
             </h2>
-            <p className="text-xs text-slate-500 truncate">
+            <p className="font-body text-xs text-fresh-sky truncate">
               {lead.name}
               {lead.company ? ` · ${lead.company}` : ""}
             </p>
@@ -120,39 +120,39 @@ export default function StatusFollowUpModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 cursor-pointer"
+            className="rounded-sm p-1.5 text-fresh-sky hover:bg-white/10 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 sm:space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 sm:space-y-5 bg-parchment/40">
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            <div className="rounded-sm border border-light-error/40 bg-light-error-container px-3.5 py-2.5 text-xs font-medium text-light-error">
               {error}
             </div>
           )}
 
           {/* Status Transition */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+          <div className="rounded-sm border border-dust-grey bg-linen/70 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
               <span
                 className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 border"
                 style={{
-                  borderColor: `${fromObj?.color || "#94a3b8"}40`,
-                  backgroundColor: `${fromObj?.color || "#94a3b8"}15`,
-                  color: fromObj?.color || "#475569",
+                  borderColor: `${fromObj?.color || "#619DC6"}40`,
+                  backgroundColor: `${fromObj?.color || "#619DC6"}15`,
+                  color: fromObj?.color || "#1E4D6B",
                 }}
               >
                 {fromObj?.label || lead.status}
               </span>
-              <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+              <ArrowRight className="h-3.5 w-3.5 text-vibrant-blue" />
               <span
                 className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 border"
                 style={{
-                  borderColor: `${toObj?.color || "#6366f1"}40`,
-                  backgroundColor: `${toObj?.color || "#6366f1"}18`,
-                  color: toObj?.color || "#4f46e5",
+                  borderColor: `${toObj?.color || "#1E4D6B"}40`,
+                  backgroundColor: `${toObj?.color || "#1E4D6B"}18`,
+                  color: toObj?.color || "#1E4D6B",
                 }}
               >
                 {toObj?.label || status}
@@ -160,7 +160,7 @@ export default function StatusFollowUpModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-yale-blue mb-1">
                 Status
               </label>
               <LuxurySelect
@@ -178,8 +178,8 @@ export default function StatusFollowUpModal({
           {/* Follow-up Timing */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <CalendarClock className="h-3.5 w-3.5 text-indigo-600" />
+              <label className="inline-flex items-center gap-1.5 font-label text-xs font-semibold text-on-accent">
+                <CalendarClock className="h-3.5 w-3.5 text-yale-blue" />
                 Next Follow-up Date &amp; Time
               </label>
               {(followUpDate || followUpTime) && (
@@ -189,7 +189,7 @@ export default function StatusFollowUpModal({
                     setFollowUpDate("");
                     setFollowUpTime("");
                   }}
-                  className="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[#BA1A1A] hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -198,7 +198,7 @@ export default function StatusFollowUpModal({
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <span className="block text-[11px] font-medium text-slate-500 mb-1">
+                <span className="block font-label text-[11px] font-medium text-light-on-surface-variant mb-1">
                   Date
                 </span>
                 <input
@@ -210,18 +210,18 @@ export default function StatusFollowUpModal({
                       setFollowUpTime("10:00");
                     }
                   }}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-xs sm:text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                 />
               </div>
               <div>
-                <span className="block text-[11px] font-medium text-slate-500 mb-1">
+                <span className="block font-label text-[11px] font-medium text-light-on-surface-variant mb-1">
                   Time
                 </span>
                 <input
                   type="time"
                   value={followUpTime}
                   onChange={(e) => setFollowUpTime(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-xs sm:text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                 />
               </div>
             </div>
@@ -229,8 +229,8 @@ export default function StatusFollowUpModal({
 
           {/* Remark / Note */}
           <div className="space-y-2">
-            <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-              <MessageSquarePlus className="h-3.5 w-3.5 text-indigo-600" />
+            <label className="inline-flex items-center gap-1.5 font-label text-xs font-semibold text-on-accent">
+              <MessageSquarePlus className="h-3.5 w-3.5 text-yale-blue" />
               Remark / Log Channel
             </label>
 
@@ -246,10 +246,10 @@ export default function StatusFollowUpModal({
                   key={ch.id}
                   type="button"
                   onClick={() => setChannel(ch.id)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`rounded-sm px-2.5 py-1 font-label text-xs font-semibold transition-colors cursor-pointer ${
                     channel === ch.id
-                      ? "bg-indigo-600 text-white shadow-xs"
-                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                      ? "bg-yale-blue text-white shadow-xs"
+                      : "border border-dust-grey bg-light-surface-bright text-on-accent hover:bg-linen"
                   }`}
                 >
                   {ch.label}
@@ -262,16 +262,16 @@ export default function StatusFollowUpModal({
               value={remark}
               onChange={(e) => setRemark(e.target.value)}
               placeholder="Write what was discussed, next steps, or follow-up remark..."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3.5 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 border-t border-slate-100 pt-4 pb-2 sm:pb-0">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 border-t border-light-outline-variant pt-4 pb-2 sm:pb-0">
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto rounded-xl border border-slate-200 px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="w-full sm:w-auto rounded-sm border border-dust-grey bg-light-surface-bright px-3.5 py-2.5 sm:py-2 font-label text-xs font-semibold text-on-accent hover:bg-linen cursor-pointer"
             >
               Cancel
             </button>
@@ -280,7 +280,7 @@ export default function StatusFollowUpModal({
                 type="button"
                 disabled={saving}
                 onClick={() => submitPatch({ includeFollowUpAndRemark: false })}
-                className="w-full sm:w-auto rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-auto rounded-sm border border-powder-petal bg-powder-petal/45 px-3.5 py-2.5 sm:py-2 font-label text-xs font-semibold text-on-accent hover:bg-powder-petal disabled:opacity-50 cursor-pointer"
               >
                 Just Update Status
               </button>
@@ -288,7 +288,7 @@ export default function StatusFollowUpModal({
             <button
               type="submit"
               disabled={saving}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 sm:py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-sm bg-yale-blue px-4 py-2.5 sm:py-2 font-label text-xs font-semibold text-white shadow-xs hover:bg-on-accent disabled:opacity-50 cursor-pointer transition-colors"
             >
               <Check className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Save Update"}

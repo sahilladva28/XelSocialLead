@@ -138,31 +138,31 @@ export default function TeamDrawer({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+        className={`fixed inset-0 bg-dark-background/60 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
           animateIn ? "opacity-100" : "opacity-0"
         }`}
       />
 
       {/* Right Side Panel */}
       <aside
-        className={`relative z-10 flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl border-l border-slate-200 transition-transform duration-300 ease-out ${
+        className={`relative z-10 flex h-full w-full max-w-2xl flex-col bg-light-surface-bright shadow-2xl border-l border-dust-grey transition-transform duration-300 ease-out ${
           animateIn ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50/70">
+        <div className="flex items-center justify-between border-b border-dark-outline-variant px-6 py-4 bg-on-accent text-white">
           <div className="flex items-center gap-3 min-w-0">
             <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-              style={{ backgroundColor: member.avatarColor || "#4f46e5" }}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white border border-white/25"
+              style={{ backgroundColor: member.avatarColor || "#1E4D6B" }}
             >
               {member.name?.charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-lg font-bold text-slate-900">
+              <h2 className="truncate font-headline text-lg font-bold text-white">
                 {member.name}
               </h2>
-              <p className="text-xs capitalize text-slate-500">
+              <p className="font-body text-xs capitalize text-fresh-sky">
                 {member.role} · {member.department || "Sales"}
               </p>
             </div>
@@ -173,16 +173,16 @@ export default function TeamDrawer({
               <button
                 type="button"
                 onClick={() => setMode(mode === "view" ? "edit" : "view")}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 font-label text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
               >
                 {mode === "view" ? (
                   <>
-                    <Pencil className="h-3.5 w-3.5 text-amber-600" />
+                    <Pencil className="h-3.5 w-3.5 text-powder-petal" />
                     Edit
                   </>
                 ) : (
                   <>
-                    <Eye className="h-3.5 w-3.5 text-indigo-600" />
+                    <Eye className="h-3.5 w-3.5 text-fresh-sky" />
                     View
                   </>
                 )}
@@ -190,7 +190,7 @@ export default function TeamDrawer({
             )}
             <button
               onClick={onClose}
-              className="rounded-xl p-2 text-slate-400 hover:bg-slate-200/60 hover:text-slate-700 transition-colors cursor-pointer"
+              className="rounded-sm p-2 text-fresh-sky hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               aria-label="Close panel"
             >
               <X className="h-5 w-5" />
@@ -199,17 +199,17 @@ export default function TeamDrawer({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto bg-parchment/50 p-6">
           {mode === "edit" ? (
             <form onSubmit={handleSave} className="space-y-4">
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+                <div className="rounded-sm border border-light-error/40 bg-light-error-container px-4 py-2.5 text-sm font-medium text-light-error">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                   Full Name *
                 </label>
                 <input
@@ -217,12 +217,12 @@ export default function TeamDrawer({
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                   Email Address *
                 </label>
                 <input
@@ -230,13 +230,13 @@ export default function TeamDrawer({
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Phone
                   </label>
                   <input
@@ -246,11 +246,11 @@ export default function TeamDrawer({
                       setForm({ ...form, phone: e.target.value })
                     }
                     placeholder="+1 555-0100"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                     Department
                   </label>
                   <input
@@ -259,7 +259,7 @@ export default function TeamDrawer({
                     onChange={(e) =>
                       setForm({ ...form, department: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                   />
                 </div>
               </div>
@@ -267,7 +267,7 @@ export default function TeamDrawer({
               {!isSelf && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                       Role
                     </label>
                     <LuxurySelect
@@ -282,7 +282,7 @@ export default function TeamDrawer({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block font-label text-xs font-semibold text-on-accent mb-1">
                       Account Status
                     </label>
                     <LuxurySelect
@@ -291,26 +291,26 @@ export default function TeamDrawer({
                         setForm({ ...form, isActive: val === "active" })
                       }
                       options={[
-                        { value: "active", label: "Active", color: "#10b981" },
-                        { value: "inactive", label: "Inactive", color: "#94a3b8" },
+                        { value: "active", label: "Active", color: "#0F5132" },
+                        { value: "inactive", label: "Inactive", color: "#619DC6" },
                       ]}
                     />
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-light-outline-variant">
                 <button
                   type="button"
                   onClick={() => setMode("view")}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-sm border border-dust-grey bg-light-surface-bright px-4 py-2 font-label text-sm font-medium text-on-accent hover:bg-linen cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-yale-blue px-5 py-2 font-label text-sm font-semibold text-white hover:bg-on-accent disabled:opacity-60 cursor-pointer transition-colors"
                 >
                   <Save className="h-4 w-4" />
                   {saving ? "Saving..." : "Save Changes"}
@@ -319,16 +319,16 @@ export default function TeamDrawer({
             </form>
           ) : (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 text-sm">
-                <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="rounded-md border border-dust-grey bg-light-surface-bright p-5 space-y-4 text-sm">
+                <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-yale-blue">
                     Account Status
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${
                       member.isActive
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-slate-200 text-slate-600"
+                        ? "bg-[#E6F4EC] text-success"
+                        : "bg-linen text-light-on-surface-variant"
                     }`}
                   >
                     {member.isActive ? "Active" : "Inactive"}
@@ -337,22 +337,22 @@ export default function TeamDrawer({
 
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-slate-400 shrink-0" />
+                    <Mail className="h-4 w-4 text-vibrant-blue shrink-0" />
                     <div>
-                      <p className="text-[11px] text-slate-500">Email</p>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-label text-[11px] text-light-on-surface-variant">Email</p>
+                      <p className="font-semibold text-on-accent">
                         {member.email}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Lock className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+                    <Lock className="h-4 w-4 text-vibrant-blue shrink-0 mt-0.5" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <p className="text-[11px] text-slate-500">Password</p>
-                          <p className="font-mono text-sm font-semibold text-slate-900">
+                          <p className="font-label text-[11px] text-light-on-surface-variant">Password</p>
+                          <p className="font-mono text-sm font-semibold text-on-accent">
                             {member.visiblePassword || "Not available (reset below)"}
                           </p>
                         </div>
@@ -367,11 +367,11 @@ export default function TeamDrawer({
                                 setCopied(true);
                                 setTimeout(() => setCopied(false), 1500);
                               }}
-                              className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                              className="rounded-sm border border-dust-grey bg-parchment p-1.5 text-yale-blue hover:bg-linen cursor-pointer"
                               title="Copy password"
                             >
                               {copied ? (
-                                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                                <Check className="h-3.5 w-3.5 text-success" />
                               ) : (
                                 <Copy className="h-3.5 w-3.5" />
                               )}
@@ -381,7 +381,7 @@ export default function TeamDrawer({
                             <button
                               type="button"
                               onClick={() => setResettingPassword(true)}
-                              className="ml-1 text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                              className="ml-1 font-label text-xs font-semibold text-yale-blue hover:underline cursor-pointer"
                             >
                               Reset
                             </button>
@@ -401,12 +401,12 @@ export default function TeamDrawer({
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                             placeholder="New password (min 6 chars)"
-                            className="flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:border-indigo-500 focus:outline-none"
+                            className="flex-1 rounded-sm border border-dust-grey bg-parchment px-2.5 py-1.5 text-xs text-on-accent focus:border-yale-blue focus:outline-none"
                           />
                           <button
                             type="submit"
                             disabled={savingPassword || newPassword.length < 6}
-                            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                            className="rounded-sm bg-yale-blue px-3 py-1.5 font-label text-xs font-semibold text-white hover:bg-on-accent disabled:opacity-50 cursor-pointer"
                           >
                             {savingPassword ? "..." : "Save"}
                           </button>
@@ -416,7 +416,7 @@ export default function TeamDrawer({
                               setResettingPassword(false);
                               setNewPassword("");
                             }}
-                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                            className="rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-1.5 font-label text-xs font-medium text-on-accent hover:bg-linen cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -426,30 +426,30 @@ export default function TeamDrawer({
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 text-slate-400 shrink-0" />
+                    <Phone className="h-4 w-4 text-vibrant-blue shrink-0" />
                     <div>
-                      <p className="text-[11px] text-slate-500">Phone</p>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-label text-[11px] text-light-on-surface-variant">Phone</p>
+                      <p className="font-semibold text-on-accent">
                         {member.phone || "Not provided"}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Briefcase className="h-4 w-4 text-slate-400 shrink-0" />
+                    <Briefcase className="h-4 w-4 text-vibrant-blue shrink-0" />
                     <div>
-                      <p className="text-[11px] text-slate-500">Department</p>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-label text-[11px] text-light-on-surface-variant">Department</p>
+                      <p className="font-semibold text-on-accent">
                         {member.department || "Sales"}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Shield className="h-4 w-4 text-slate-400 shrink-0" />
+                    <Shield className="h-4 w-4 text-vibrant-blue shrink-0" />
                     <div>
-                      <p className="text-[11px] text-slate-500">Role</p>
-                      <p className="font-semibold capitalize text-slate-900">
+                      <p className="font-label text-[11px] text-light-on-surface-variant">Role</p>
+                      <p className="font-semibold capitalize text-on-accent">
                         {member.role}
                       </p>
                     </div>
@@ -457,10 +457,10 @@ export default function TeamDrawer({
 
                   {member.createdAt && (
                     <div className="flex items-center gap-3">
-                      <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
+                      <Calendar className="h-4 w-4 text-vibrant-blue shrink-0" />
                       <div>
-                        <p className="text-[11px] text-slate-500">Joined</p>
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-label text-[11px] text-light-on-surface-variant">Joined</p>
+                        <p className="font-semibold text-on-accent">
                           {new Date(member.createdAt).toLocaleDateString()}
                         </p>
                       </div>

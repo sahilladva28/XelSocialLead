@@ -45,7 +45,7 @@ const SettingsSchema = new mongoose.Schema(
     },
     businessName: {
       type: String,
-      default: "ZOKEP",
+      default: "XelSociallead",
       trim: true,
     },
     industry: {

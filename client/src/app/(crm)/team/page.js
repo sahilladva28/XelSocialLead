@@ -104,18 +104,18 @@ export default function TeamPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Team & Roles
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-yale-blue">
+            Team &amp; Roles
           </h1>
-          <p className="text-sm text-slate-500">
-            Manage team members, assign roles, and control CRM access.
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            Manage sales reps, team managers, and role-based CRM permissions.
           </p>
         </div>
 
         {(isAdmin || user?.role === "manager") && (
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer self-start"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-yale-blue px-4 py-2 font-label text-label-md text-white hover:opacity-95 cursor-pointer self-start"
           >
             <UserPlus className="h-4 w-4" />
             Add Team Member
@@ -123,10 +123,10 @@ export default function TeamPage() {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-md border border-dust-grey bg-light-surface-bright">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-100 bg-slate-50/70 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <thead className="border-b border-dust-grey bg-linen text-xs font-semibold uppercase tracking-wider text-yale-blue">
               <tr>
                 <th className="px-4 py-3.5">Member</th>
                 <th className="px-4 py-3.5">Department</th>
@@ -135,29 +135,29 @@ export default function TeamPage() {
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-light-outline-variant">
               {loading ? (
                 <TableRowsSkeleton rows={5} cols={5} />
               ) : (
                 members.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-50/60">
+                  <tr key={m.id} className="hover:bg-parchment/70">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
                         <span
                           className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
-                          style={{ backgroundColor: m.avatarColor || "#4f46e5" }}
+                          style={{ backgroundColor: m.avatarColor || "#1E4D6B" }}
                         >
                           {m.name?.charAt(0).toUpperCase()}
                         </span>
                         <div>
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-on-accent">
                             {m.name}
                           </p>
-                          <p className="text-xs text-slate-500">{m.email}</p>
+                          <p className="font-mono text-xs text-light-on-surface-variant">{m.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-600">
+                    <td className="px-4 py-3.5 text-light-on-surface-variant">
                       {m.department || "Sales"}
                     </td>
                     <td className="px-4 py-3.5">
@@ -175,8 +175,8 @@ export default function TeamPage() {
                           ]}
                         />
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold capitalize text-slate-700">
-                          <Shield className="h-3 w-3 text-indigo-600" />
+                        <span className="inline-flex items-center gap-1 rounded-sm bg-linen border border-dust-grey px-2.5 py-1 font-label text-xs font-semibold capitalize text-yale-blue">
+                          <Shield className="h-3 w-3 text-yale-blue" />
                           {m.role}
                         </span>
                       )}
@@ -187,16 +187,16 @@ export default function TeamPage() {
                           onClick={() =>
                             handleUpdate(m.id, { isActive: !m.isActive })
                           }
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${
+                          className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold cursor-pointer ${
                             m.isActive
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-slate-100 text-slate-500"
+                              ? "bg-[#E6F4EC] text-success"
+                              : "bg-linen text-light-on-surface-variant"
                           }`}
                         >
                           {m.isActive ? "Active" : "Inactive"}
                         </button>
                       ) : (
-                        <span className="text-xs font-semibold text-emerald-700">
+                        <span className="font-mono text-xs font-semibold text-success">
                           Active
                         </span>
                       )}
@@ -211,7 +211,7 @@ export default function TeamPage() {
                               mode: "view",
                             })
                           }
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-linen border border-dust-grey text-yale-blue hover:bg-fresh-sky/40 transition-colors cursor-pointer"
                           title="View Member"
                         >
                           <Eye className="h-4 w-4" />
@@ -226,7 +226,7 @@ export default function TeamPage() {
                                 mode: "edit",
                               })
                             }
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 transition-colors cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-powder-petal/45 border border-powder-petal text-on-accent hover:bg-powder-petal transition-colors cursor-pointer"
                             title="Edit Member"
                           >
                             <Pencil className="h-4 w-4" />
@@ -236,7 +236,7 @@ export default function TeamPage() {
                         {isAdmin && m.id !== user.id && (
                           <button
                             onClick={() => handleDelete(m.id)}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-[#FFDAD6] border border-[#F4B4AC] text-[#93000A] hover:bg-[#BA1A1A] hover:text-white transition-colors cursor-pointer"
                             title="Delete Member"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -255,95 +255,97 @@ export default function TeamPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs"
+            className="fixed inset-0 bg-dark-background/60 backdrop-blur-xs"
             onClick={() => setModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-slate-900">
+          <div className="relative z-10 w-full max-w-md overflow-hidden rounded-md bg-light-surface-bright shadow-2xl border border-dust-grey">
+            <div className="flex items-center justify-between bg-on-accent text-white px-5 py-4">
+              <h2 className="font-headline text-lg font-bold text-white">
                 Add Team Member
               </h2>
               <button
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-sm p-1 text-fresh-sky hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {error && (
-              <div className="mb-3 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
-                {error}
-              </div>
-            )}
+            <div className="p-6 bg-parchment/40">
+              {error && (
+                <div className="mb-3 rounded-sm bg-light-error-container border border-light-error/40 px-3 py-2 text-xs font-medium text-light-error">
+                  {error}
+                </div>
+              )}
 
-            <form onSubmit={handleCreate} className="space-y-3.5">
-              <input
-                type="text"
-                required
-                placeholder="Full Name *"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-              />
-              <input
-                type="email"
-                required
-                placeholder="Email Address *"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-              />
-              <input
-                type="password"
-                required
-                minLength={6}
-                placeholder="Temporary Password (min 6 chars) *"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-              />
-              <div className="grid grid-cols-2 gap-3">
-                <LuxurySelect
-                  value={form.role}
-                  onChange={(val) => setForm({ ...form, role: val })}
-                  options={[
-                    ...(isAdmin
-                      ? [
-                          { value: "admin", label: "Admin" },
-                          { value: "manager", label: "Manager" },
-                        ]
-                      : []),
-                    { value: "agent", label: "Agent" },
-                    { value: "viewer", label: "Viewer" },
-                  ]}
-                />
+              <form onSubmit={handleCreate} className="space-y-3.5">
                 <input
                   type="text"
-                  placeholder="Department (Sales)"
-                  value={form.department}
-                  onChange={(e) =>
-                    setForm({ ...form, department: e.target.value })
-                  }
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  required
+                  placeholder="Full Name *"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
                 />
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer"
-                >
-                  Create Member
-                </button>
-              </div>
-            </form>
+                <input
+                  type="email"
+                  required
+                  placeholder="Email Address *"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
+                />
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  placeholder="Temporary Password (min 6 chars) *"
+                  value={form.password}
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                  className="w-full rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
+                />
+                <div className="grid grid-cols-2 gap-3">
+                  <LuxurySelect
+                    value={form.role}
+                    onChange={(val) => setForm({ ...form, role: val })}
+                    options={[
+                      ...(isAdmin
+                        ? [
+                            { value: "admin", label: "Admin" },
+                            { value: "manager", label: "Manager" },
+                          ]
+                        : []),
+                      { value: "agent", label: "Agent" },
+                      { value: "viewer", label: "Viewer" },
+                    ]}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Department (Sales)"
+                    value={form.department}
+                    onChange={(e) =>
+                      setForm({ ...form, department: e.target.value })
+                    }
+                    className="rounded-sm border border-dust-grey bg-light-surface-bright px-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/15"
+                  />
+                </div>
+                <div className="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(false)}
+                    className="rounded-sm border border-dust-grey bg-light-surface-bright px-4 py-2 font-label text-sm font-medium text-on-accent hover:bg-linen cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="rounded-sm bg-yale-blue px-4 py-2 font-label text-sm font-semibold text-white hover:bg-on-accent cursor-pointer transition-colors"
+                  >
+                    Create Member
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}

@@ -91,57 +91,58 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#070B14] text-white">
-      {/* Ambient Dot Grid & Drifting Aurora */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-25"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px)",
-          backgroundSize: "26px 26px",
-        }}
-      />
-      <div className="animate-aurora pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-blue-600/25 blur-3xl" />
-      <div
-        className="animate-aurora pointer-events-none absolute -bottom-28 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-500/20 blur-3xl"
-        style={{ animationDelay: "3s" }}
-      />
-
-      <div className="relative flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-        <div className="w-full max-w-md animate-lead-in">
-          <div className="mb-7 flex flex-col items-center text-center">
-            <Link href="/" className="group inline-flex flex-col items-center">
-              <CrmLogo
-                className="h-14 transition-transform duration-300 group-hover:scale-105"
-                light
-              />
+    <div className="min-h-screen bg-parchment text-light-on-surface flex flex-col">
+      <header className="border-b border-dust-grey bg-linen">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="shrink-0">
+            <CrmLogo size="md" />
+          </Link>
+          <div className="flex items-center gap-3 text-label-md font-label">
+            <Link
+              href="/admin/login"
+              className="text-light-on-surface-variant hover:text-yale-blue"
+            >
+              Super Admin
+            </Link>
+            <Link
+              href="/"
+              className="px-3 py-1.5 rounded-sm bg-light-surface-bright border border-dust-grey text-light-on-surface hover:bg-powder-petal"
+            >
+              Back to Home
             </Link>
           </div>
+        </div>
+      </header>
 
-          <div className="relative rounded-3xl border border-white/15 bg-slate-900/85 p-7 shadow-2xl shadow-black/60 backdrop-blur-xl sm:p-9">
-            <div className="mb-6 text-center">
-              <h1 className="text-2xl font-extrabold tracking-tight text-white">
-                Sign in
+      <div className="flex-1 attio-grid-bg flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md animate-lead-in">
+          <div className="rounded-md border border-dust-grey bg-light-surface-bright p-8 shadow-sm">
+            <div className="mb-6">
+              <span className="inline-block px-2.5 py-0.5 rounded-sm bg-powder-petal border border-dust-grey font-mono text-mono-sm text-light-on-surface">
+                UNIVERSAL SOCIAL &amp; LEAD CRM
+              </span>
+              <h1 className="mt-2 font-headline text-headline-md text-yale-blue">
+                Sign in to your workspace
               </h1>
-              <p className="mt-1 text-xs text-slate-400">
-                Enter your workspace credentials
+              <p className="mt-1 text-body-sm text-light-on-surface-variant">
+                Enter your team, manager, or workspace admin credentials
               </p>
             </div>
 
             {error && (
-              <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-200">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <div className="mb-5 flex items-start gap-2.5 rounded-sm border border-light-error/40 bg-light-error-container px-3.5 py-2.5 text-xs font-medium text-light-error">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">
+                <label className="mb-1.5 block font-label text-label-md text-light-on-surface">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                  <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-light-on-surface-variant" />
                   <input
                     type="email"
                     required
@@ -150,17 +151,17 @@ export default function LoginPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-slate-950/80 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
+                    className="w-full rounded-sm border border-dust-grey bg-parchment pl-9 pr-3 py-2 text-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/20"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">
+                <label className="mb-1.5 block font-label text-label-md text-light-on-surface">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                  <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-light-on-surface-variant" />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
@@ -170,15 +171,13 @@ export default function LoginPage() {
                     onChange={(e) =>
                       setForm({ ...form, password: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-slate-950/80 pl-10 pr-10 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
+                    className="w-full rounded-sm border border-dust-grey bg-parchment pl-9 pr-10 py-2 text-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-yale-blue focus:outline-none focus:ring-2 focus:ring-yale-blue/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
-                    className="absolute right-3 top-2.5 rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-2.5 top-2 rounded-sm p-1 text-light-on-surface-variant hover:bg-linen cursor-pointer"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -192,7 +191,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-shine flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:brightness-110 disabled:opacity-60 transition-all cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-sm bg-yale-blue px-4 py-2.5 font-label text-label-lg text-white hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -208,12 +207,15 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="mt-6 border-t border-white/10 pt-4 text-center text-xs">
-              <Link
-                href="/"
-                className="font-medium text-slate-400 hover:text-cyan-400 transition-colors"
-              >
+            <div className="mt-6 border-t border-dust-grey pt-4 flex items-center justify-between text-xs">
+              <Link href="/" className="font-medium text-yale-blue hover:underline">
                 ← Back to Home &amp; Pricing
+              </Link>
+              <Link
+                href="/admin/login"
+                className="font-medium text-light-on-surface-variant hover:text-yale-blue"
+              >
+                Super Admin →
               </Link>
             </div>
           </div>

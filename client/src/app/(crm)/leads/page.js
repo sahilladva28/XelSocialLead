@@ -29,10 +29,10 @@ import { TableRowsSkeleton } from "@/components/Skeleton";
 import StatusFollowUpModal from "@/components/StatusFollowUpModal";
 
 const PRIORITY_STYLES = {
-  low: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  medium: "bg-amber-50 text-amber-700 border-amber-200",
-  high: "bg-rose-50 text-rose-700 border-rose-200",
-  urgent: "bg-red-100 text-red-800 border-red-300",
+  low: "bg-[#E6F4EC] text-success border-success/30",
+  medium: "bg-[#E7F1F8] text-yale-blue border-fresh-sky",
+  high: "bg-powder-petal/45 text-on-accent border-powder-petal",
+  urgent: "bg-[#FFDAD6] text-[#93000A] border-[#F4B4AC]",
 };
 
 function formatShortDate(dateVal) {
@@ -308,11 +308,11 @@ function LeadsContent() {
   const SortHeader = ({ label, sortKey }) => (
     <th
       onClick={() => toggleSort(sortKey)}
-      className="px-3.5 py-3 text-left text-xs font-semibold tracking-wide text-white whitespace-nowrap cursor-pointer select-none hover:bg-[#0d2f57] transition-colors"
+      className="px-3.5 py-3 text-left text-xs font-semibold tracking-wide text-mint-cream whitespace-nowrap cursor-pointer select-none hover:bg-yale-blue transition-colors"
     >
       <div className="inline-flex items-center gap-1.5">
         <span>{label}</span>
-        <ArrowUpDown className="h-3 w-3 text-slate-300 opacity-75" />
+        <ArrowUpDown className="h-3 w-3 text-fresh-sky opacity-80" />
       </div>
     </th>
   );
@@ -322,10 +322,10 @@ function LeadsContent() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Leads
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-yale-blue">
+            Leads Directory
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="font-body text-body-md text-light-on-surface-variant">
             {sortedLeads.length} lead{sortedLeads.length === 1 ? "" : "s"}{" "}
             matching your filters
           </p>
@@ -334,7 +334,7 @@ function LeadsContent() {
         <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <button
             onClick={exportCsv}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2 sm:px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-2 sm:px-3.5 text-xs font-semibold text-light-on-surface hover:bg-linen cursor-pointer whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5 shrink-0" />
             <span>Export</span>
@@ -342,7 +342,7 @@ function LeadsContent() {
           </button>
 
           {canEdit && (
-            <label className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2 sm:px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap">
+            <label className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-dust-grey bg-light-surface-bright px-2.5 py-2 sm:px-3.5 text-xs font-semibold text-light-on-surface hover:bg-linen cursor-pointer whitespace-nowrap">
               <Upload className="h-3.5 w-3.5 shrink-0" />
               {importing ? (
                 "Importing..."
@@ -364,7 +364,7 @@ function LeadsContent() {
           {canEdit && (
             <button
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-yale-blue px-2.5 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:opacity-95 cursor-pointer whitespace-nowrap"
             >
               <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
               <span>Add Lead</span>
@@ -374,15 +374,15 @@ function LeadsContent() {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2.5 rounded-md border border-dust-grey bg-light-surface-bright p-3.5 sm:p-4 lg:grid-cols-6">
         <div className="relative col-span-2 lg:col-span-2">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-vibrant-blue" />
           <input
             type="text"
             placeholder="Search name, email, phone, company..."
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-sm border border-dust-grey bg-parchment pl-9 pr-3 py-2 text-sm text-on-accent placeholder:text-light-on-surface-variant focus:border-yale-blue focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -421,35 +421,35 @@ function LeadsContent() {
           onChange={(val) => setFilters({ ...filters, priority: val })}
           options={[
             { value: "all", label: "All Priorities" },
-            { value: "low", label: "Low", color: "#10b981" },
-            { value: "medium", label: "Medium", color: "#f59e0b" },
-            { value: "high", label: "High", color: "#f43f5e" },
-            { value: "urgent", label: "Urgent", color: "#dc2626" },
+            { value: "low", label: "Low", color: "#0F5132" },
+            { value: "medium", label: "Medium", color: "#1E4D6B" },
+            { value: "high", label: "High", color: "#9A3412" },
+            { value: "urgent", label: "Urgent", color: "#BA1A1A" },
           ]}
         />
 
         <button
           onClick={() => setFilters({ ...filters, dueOnly: !filters.dueOnly })}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-sm border px-2.5 py-2 font-label text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap transition-colors ${
             filters.dueOnly
-              ? "border-amber-300 bg-amber-50 text-amber-800"
-              : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              ? "border-powder-petal bg-powder-petal/60 text-on-accent"
+              : "border-dust-grey bg-parchment text-on-accent hover:bg-linen"
           }`}
         >
-          <CalendarClock className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+          <CalendarClock className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-yale-blue" />
           <span>Due Follow-ups</span>
         </button>
       </div>
 
       {/* Bulk Action Bar */}
       {selectedIds.length > 0 && canAssign && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-rose-50/70 border border-rose-200 px-4 py-3">
-          <span className="text-sm font-semibold text-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-[#FFF4F2] border border-[#F4B4AC] px-4 py-3">
+          <span className="font-label text-sm font-semibold text-[#93000A]">
             {selectedIds.length} selected
           </span>
           <button
             onClick={handleBulkDelete}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#BA1A1A] px-4 py-2 font-label text-xs font-semibold text-white hover:bg-[#93000A] transition-colors cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Delete Selected
@@ -457,11 +457,11 @@ function LeadsContent() {
         </div>
       )}
 
-      {/* Desktop Data Table (matching reference layout) */}
-      <div className="hidden md:block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      {/* Desktop Data Table */}
+      <div className="hidden md:block overflow-hidden rounded-md border border-dust-grey bg-light-surface-bright">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[13px]">
-            <thead className="bg-[#062343] text-white">
+            <thead className="bg-dark-background text-mint-cream">
               <tr>
                 {canAssign && (
                   <th className="w-10 px-3.5 py-3">
@@ -478,8 +478,8 @@ function LeadsContent() {
                       className={`flex h-4 w-4 items-center justify-center rounded border transition-colors cursor-pointer ${
                         sortedLeads.length > 0 &&
                         selectedIds.length === sortedLeads.length
-                          ? "border-indigo-500 bg-indigo-500 text-white"
-                          : "border-slate-400/70 bg-white/10 hover:border-white"
+                          ? "border-powder-petal bg-powder-petal text-on-accent"
+                          : "border-fresh-sky/70 bg-white/10 hover:border-white"
                       }`}
                       aria-label="Select all leads"
                     >
@@ -505,12 +505,12 @@ function LeadsContent() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-light-outline-variant">
               {loading ? (
                 <TableRowsSkeleton rows={7} cols={canAssign ? 12 : 11} />
               ) : sortedLeads.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="py-12 text-center text-slate-500">
+                  <td colSpan={12} className="py-12 text-center text-light-on-surface-variant">
                     No leads found. Click &ldquo;Add Lead&rdquo; to create your
                     first lead.
                   </td>
@@ -524,7 +524,7 @@ function LeadsContent() {
                   return (
                     <tr
                       key={lead.id}
-                      className="hover:bg-slate-50/90 transition-colors"
+                      className="hover:bg-parchment/70 transition-colors"
                     >
                       {canAssign && (
                         <td className="px-3.5 py-3">
@@ -539,8 +539,8 @@ function LeadsContent() {
                             }
                             className={`flex h-4 w-4 items-center justify-center rounded border transition-colors cursor-pointer ${
                               selectedIds.includes(lead.id)
-                                ? "border-indigo-600 bg-indigo-600 text-white"
-                                : "border-slate-300 bg-white hover:border-indigo-400"
+                                ? "border-yale-blue bg-yale-blue text-white"
+                                : "border-dust-grey bg-white hover:border-yale-blue"
                             }`}
                             aria-label={`Select ${lead.name}`}
                           >
@@ -550,24 +550,24 @@ function LeadsContent() {
                           </button>
                         </td>
                       )}
-                      <td className="px-3.5 py-3 font-medium text-slate-500 whitespace-nowrap">
+                      <td className="px-3.5 py-3 font-mono font-medium text-light-on-surface-variant whitespace-nowrap">
                         {code}
                       </td>
-                      <td className="px-3.5 py-3 font-semibold text-slate-900 whitespace-nowrap">
+                      <td className="px-3.5 py-3 font-semibold text-on-accent whitespace-nowrap">
                         <Link
                           href={`/leads/${lead.id}`}
-                          className="hover:text-indigo-600"
+                          className="hover:text-yale-blue"
                         >
                           {lead.name}
                         </Link>
                       </td>
-                      <td className="px-3.5 py-3 text-slate-600 whitespace-nowrap">
+                      <td className="px-3.5 py-3 text-light-on-surface-variant whitespace-nowrap">
                         {lead.email || "-"}
                       </td>
-                      <td className="px-3.5 py-3 text-slate-600 whitespace-nowrap">
+                      <td className="px-3.5 py-3 font-mono text-xs text-light-on-surface-variant whitespace-nowrap">
                         {lead.phone || "-"}
                       </td>
-                      <td className="px-3.5 py-3 text-slate-700 whitespace-nowrap">
+                      <td className="px-3.5 py-3 text-on-accent whitespace-nowrap">
                         {lead.company || "-"}
                       </td>
                       <td className="px-3.5 py-3 whitespace-nowrap">
@@ -586,8 +586,8 @@ function LeadsContent() {
                               }
                             }}
                             pillStyle={{
-                              backgroundColor: `${st?.color || "#6366f1"}18`,
-                              color: st?.color || "#4f46e5",
+                              backgroundColor: `${st?.color || "#1E4D6B"}18`,
+                              color: st?.color || "#1E4D6B",
                             }}
                             options={(settings?.statuses || []).map((s) => ({
                               value: s.id,
@@ -598,16 +598,16 @@ function LeadsContent() {
                         ) : (
                           <span
                             style={{
-                              backgroundColor: `${st?.color || "#6366f1"}18`,
-                              color: st?.color || "#4f46e5",
+                              backgroundColor: `${st?.color || "#1E4D6B"}18`,
+                              color: st?.color || "#1E4D6B",
                             }}
-                            className="inline-block rounded-md px-2.5 py-1 text-xs font-semibold"
+                            className="inline-block rounded-sm px-2.5 py-1 text-xs font-semibold"
                           >
                             {st?.label || lead.status}
                           </span>
                         )}
                       </td>
-                      <td className="px-3.5 py-3 text-slate-700 whitespace-nowrap">
+                      <td className="px-3.5 py-3 text-on-accent whitespace-nowrap">
                         {lead.source || "Website"}
                       </td>
                       <td className="px-3.5 py-3 whitespace-nowrap">
@@ -624,15 +624,15 @@ function LeadsContent() {
                               PRIORITY_STYLES.medium
                             }
                             options={[
-                              { value: "low", label: "Low", color: "#10b981" },
-                              { value: "medium", label: "Medium", color: "#f59e0b" },
-                              { value: "high", label: "High", color: "#f43f5e" },
-                              { value: "urgent", label: "Urgent", color: "#dc2626" },
+                              { value: "low", label: "Low", color: "#0F5132" },
+                              { value: "medium", label: "Medium", color: "#1E4D6B" },
+                              { value: "high", label: "High", color: "#9A3412" },
+                              { value: "urgent", label: "Urgent", color: "#BA1A1A" },
                             ]}
                           />
                         ) : (
                           <span
-                            className={`inline-block rounded-md border px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                            className={`inline-block rounded-sm border px-2.5 py-0.5 text-xs font-semibold capitalize ${
                               PRIORITY_STYLES[lead.priority] ||
                               PRIORITY_STYLES.medium
                             }`}
@@ -662,7 +662,7 @@ function LeadsContent() {
                             ]}
                           />
                         ) : (
-                          <span className="text-xs text-slate-600">
+                          <span className="text-xs text-light-on-surface-variant">
                             {lead.assignedTo?.name || "Unassigned"}
                           </span>
                         )}
@@ -677,7 +677,7 @@ function LeadsContent() {
                               mode: "history",
                             })
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/70 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-sm border border-dust-grey bg-linen px-2.5 py-1 font-label text-xs font-semibold text-yale-blue hover:bg-powder-petal/45 transition-colors cursor-pointer"
                           title={
                             lead.nextFollowUp
                               ? `Next follow-up: ${formatFollowUp(lead.nextFollowUp).label}`
@@ -698,7 +698,7 @@ function LeadsContent() {
                                 mode: "view",
                               })
                             }
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-linen border border-dust-grey text-yale-blue hover:bg-fresh-sky/40 transition-colors cursor-pointer"
                             title="View Lead"
                           >
                             <Eye className="h-4 w-4" />
@@ -713,7 +713,7 @@ function LeadsContent() {
                                   mode: "edit",
                                 })
                               }
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 transition-colors cursor-pointer"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-powder-petal/45 border border-powder-petal text-on-accent hover:bg-powder-petal transition-colors cursor-pointer"
                               title="Edit Lead"
                             >
                               <Pencil className="h-4 w-4" />
@@ -723,7 +723,7 @@ function LeadsContent() {
                           {canAssign && (
                             <button
                               onClick={() => handleDelete(lead.id)}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-[#FFDAD6] border border-[#F4B4AC] text-[#93000A] hover:bg-[#BA1A1A] hover:text-white transition-colors cursor-pointer"
                               title="Delete Lead"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -746,25 +746,25 @@ function LeadsContent() {
           Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 animate-pulse"
+              className="rounded-md border border-dust-grey bg-light-surface-bright p-4 space-y-3"
             >
               <div className="flex justify-between">
                 <div className="space-y-1.5">
-                  <div className="h-3 w-16 rounded bg-slate-200" />
-                  <div className="h-5 w-36 rounded bg-slate-200" />
+                  <div className="h-3 w-16 rounded-sm skeleton-shimmer" />
+                  <div className="h-5 w-36 rounded-sm skeleton-shimmer" />
                 </div>
-                <div className="h-6 w-16 rounded-md bg-slate-200" />
+                <div className="h-6 w-16 rounded-sm skeleton-shimmer" />
               </div>
-              <div className="h-3 w-48 rounded bg-slate-200" />
-              <div className="h-3 w-40 rounded bg-slate-200" />
+              <div className="h-3 w-48 rounded-sm skeleton-shimmer" />
+              <div className="h-3 w-40 rounded-sm skeleton-shimmer" />
               <div className="flex justify-between pt-2">
-                <div className="h-7 w-24 rounded-full bg-slate-200" />
-                <div className="h-7 w-28 rounded-lg bg-slate-200" />
+                <div className="h-7 w-24 rounded-full skeleton-shimmer" />
+                <div className="h-7 w-28 rounded-sm skeleton-shimmer" />
               </div>
             </div>
           ))
         ) : sortedLeads.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white py-10 text-center text-sm text-slate-500">
+          <div className="rounded-md border border-dust-grey bg-light-surface-bright py-10 text-center text-sm text-light-on-surface-variant">
             No leads found. Click &ldquo;Add Lead&rdquo; to create your first
             lead.
           </div>
@@ -776,16 +776,16 @@ function LeadsContent() {
             return (
               <div
                 key={lead.id}
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3"
+                className="rounded-md border border-dust-grey bg-light-surface-bright p-4 shadow-xs space-y-3"
               >
                 {/* Card Top: Code, Name, Company + Priority/Source */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-slate-500">
+                      <span className="rounded-xs bg-linen px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-yale-blue">
                         {code}
                       </span>
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-[11px] font-medium text-light-on-surface-variant">
                         {lead.source || "Website"}
                       </span>
                     </div>
@@ -798,19 +798,19 @@ function LeadsContent() {
                           mode: "view",
                         })
                       }
-                      className="mt-1 block truncate text-left text-base font-bold text-slate-900 hover:text-indigo-600 cursor-pointer"
+                      className="mt-1 block truncate text-left font-headline text-base font-bold text-on-accent hover:text-yale-blue cursor-pointer"
                     >
                       {lead.name}
                     </button>
                     {lead.company && (
-                      <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 truncate">
-                        <Building2 className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-light-on-surface-variant truncate">
+                        <Building2 className="h-3.5 w-3.5 shrink-0 text-vibrant-blue" />
                         <span className="truncate">{lead.company}</span>
                       </p>
                     )}
                   </div>
                   <span
-                    className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold capitalize ${
+                    className={`shrink-0 rounded-sm border px-2 py-0.5 text-[11px] font-semibold capitalize ${
                       PRIORITY_STYLES[lead.priority] || PRIORITY_STYLES.medium
                     }`}
                   >
@@ -819,32 +819,32 @@ function LeadsContent() {
                 </div>
 
                 {/* Direct Contact & Assignment Details */}
-                <div className="space-y-1.5 rounded-xl bg-slate-50/80 p-2.5 text-xs text-slate-600">
+                <div className="space-y-1.5 rounded-sm bg-parchment border border-light-outline-variant p-2.5 text-xs text-light-on-surface-variant">
                   {lead.phone && (
                     <a
                       href={`tel:${lead.phone}`}
-                      className="flex items-center gap-2 font-medium text-slate-700 hover:text-indigo-600"
+                      className="flex items-center gap-2 font-mono font-medium text-on-accent hover:text-yale-blue"
                     >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-vibrant-blue" />
                       <span>{lead.phone}</span>
                     </a>
                   )}
                   {lead.email && (
                     <a
                       href={`mailto:${lead.email}`}
-                      className="flex items-center gap-2 truncate hover:text-indigo-600"
+                      className="flex items-center gap-2 truncate hover:text-yale-blue"
                     >
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <Mail className="h-3.5 w-3.5 shrink-0 text-vibrant-blue" />
                       <span className="truncate">{lead.email}</span>
                     </a>
                   )}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-light-on-surface-variant">
                     <span className="inline-flex items-center gap-1.5">
-                      <User className="h-3 w-3 text-slate-400" />
+                      <User className="h-3 w-3 text-vibrant-blue" />
                       {lead.assignedTo?.name || "Unassigned"}
                     </span>
                     {lead.nextFollowUp && (
-                      <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
+                      <span className="inline-flex items-center gap-1 font-mono font-semibold text-warning">
                         <CalendarClock className="h-3 w-3" />
                         {formatFollowUp(lead.nextFollowUp).label}
                       </span>
@@ -853,7 +853,7 @@ function LeadsContent() {
                 </div>
 
                 {/* Bottom Action Row */}
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                <div className="flex items-center justify-between gap-2 border-t border-light-outline-variant pt-2.5">
                   <div>
                     {canEdit ? (
                       <LuxurySelect
@@ -870,8 +870,8 @@ function LeadsContent() {
                           }
                         }}
                         pillStyle={{
-                          backgroundColor: `${st?.color || "#6366f1"}18`,
-                          color: st?.color || "#4f46e5",
+                          backgroundColor: `${st?.color || "#1E4D6B"}18`,
+                          color: st?.color || "#1E4D6B",
                         }}
                         options={(settings?.statuses || []).map((s) => ({
                           value: s.id,
@@ -882,8 +882,8 @@ function LeadsContent() {
                     ) : (
                       <span
                         style={{
-                          backgroundColor: `${st?.color || "#6366f1"}18`,
-                          color: st?.color || "#4f46e5",
+                          backgroundColor: `${st?.color || "#1E4D6B"}18`,
+                          color: st?.color || "#1E4D6B",
                         }}
                         className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold"
                       >
@@ -902,7 +902,7 @@ function LeadsContent() {
                           mode: "history",
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50/70 px-2.5 py-1.5 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-sm border border-dust-grey bg-linen px-2.5 py-1.5 font-label text-[11px] font-semibold text-yale-blue hover:bg-powder-petal/45 cursor-pointer"
                     >
                       <History className="h-3.5 w-3.5" />
                       History
@@ -911,7 +911,7 @@ function LeadsContent() {
                       <button
                         type="button"
                         onClick={() => handleDelete(lead.id)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-[#FFDAD6] border border-[#F4B4AC] text-[#93000A] hover:bg-[#BA1A1A] hover:text-white cursor-pointer"
                         title="Delete Lead"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -971,7 +971,9 @@ export default function LeadsPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-10 text-center text-slate-500">Loading leads...</div>
+        <div className="py-10 text-center font-mono text-xs text-yale-blue">
+          Loading leads...
+        </div>
       }
     >
       <LeadsContent />

@@ -180,7 +180,7 @@ export const PLATFORM_DEFINITIONS = [
     webhookPath: "/api/webhooks/platforms/website",
     tokenLabel: "API Key (x-api-key header or ?apiKey=)",
     webhookLabel: "Form Submission Endpoint",
-    accentBg: "bg-indigo-50 text-indigo-600 border-indigo-200",
+    accentBg: "bg-almond-silk/40 text-yale-blue border-yale-blue/25",
     badgeText: "WEB",
     guideSteps: [
       "Point your website form's POST action or fetch() call to the Form Submission Endpoint above.",

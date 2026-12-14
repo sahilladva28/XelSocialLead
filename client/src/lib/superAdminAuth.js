@@ -13,7 +13,7 @@ export function getSuperAdminSecretKey() {
 
 export function getExpectedSuperAdminCredentials() {
   return {
-    email: (process.env.SUPER_ADMIN_EMAIL || "admin@zokep.com")
+    email: (process.env.SUPER_ADMIN_EMAIL || "admin@xelsociallead.com")
       .toLowerCase()
       .trim(),
     password: process.env.SUPER_ADMIN_PASSWORD || "Admin@123",

@@ -104,18 +104,18 @@ export default function LuxurySelect({
 
   const triggerBase =
     variant === "pill"
-      ? `inline-flex items-center justify-between gap-1.5 rounded-lg border font-semibold transition-all ${
+      ? `inline-flex items-center justify-between gap-1.5 rounded-sm border font-semibold transition-all ${
           size === "sm" ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-xs"
         } ${pillClassName || "border-transparent"}`
-      : `flex w-full items-center justify-between gap-2 rounded-xl border bg-white text-left transition-all ${
+      : `flex w-full items-center justify-between gap-2 rounded-sm border bg-light-surface-bright text-left transition-all ${
           size === "sm"
             ? "px-2.5 py-1.5 text-xs font-medium"
             : "px-3.5 py-2 text-sm font-medium"
         } ${
           open
-            ? "border-indigo-500 ring-2 ring-indigo-500/20"
-            : "border-slate-200 hover:border-slate-300"
-        } text-slate-800`;
+            ? "border-yale-blue ring-2 ring-yale-blue/15"
+            : "border-dust-grey hover:border-yale-blue/60"
+        } text-on-accent`;
 
   return (
     <div className={`relative ${variant === "pill" ? "inline-block" : "w-full"} ${className}`}>
@@ -152,24 +152,24 @@ export default function LuxurySelect({
         createPortal(
           coords.isMobile ? (
             <div
-              className="fixed inset-0 z-[9999] flex items-end bg-slate-900/40 backdrop-blur-[1px]"
+              className="fixed inset-0 z-[9999] flex items-end bg-dark-background/50 backdrop-blur-[1px]"
               onClick={(e) => {
                 if (e.target === e.currentTarget) setOpen(false);
               }}
             >
               <div
                 ref={menuRef}
-                className="w-full rounded-t-2xl border-t border-slate-200 bg-white p-3.5 pb-6 shadow-2xl"
+                className="w-full rounded-t-md border-t border-dust-grey bg-light-surface-bright p-3.5 pb-6 shadow-2xl"
               >
-                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" />
+                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-dust-grey" />
                 <div className="mb-2.5 flex items-center justify-between px-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-yale-blue">
                     {placeholder === "Select..." ? "Choose Option" : placeholder}
                   </span>
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                    className="rounded-sm p-1 text-light-on-surface-variant hover:bg-linen hover:text-on-accent"
                     aria-label="Close"
                   >
                     <X className="h-4 w-4" />
@@ -178,20 +178,20 @@ export default function LuxurySelect({
 
                 {showSearch && (
                   <div className="relative mb-2">
-                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-vibrant-blue" />
                     <input
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Search..."
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:bg-white focus:outline-none"
+                      className="w-full rounded-sm border border-dust-grey bg-parchment pl-9 pr-3 py-2 text-sm text-on-accent focus:border-yale-blue focus:bg-white focus:outline-none"
                     />
                   </div>
                 )}
 
                 <div className="max-h-[52vh] overflow-y-auto space-y-1">
                   {filteredOptions.length === 0 ? (
-                    <div className="px-3 py-4 text-center text-xs text-slate-400">
+                    <div className="px-3 py-4 text-center text-xs text-light-on-surface-variant">
                       No options found
                     </div>
                   ) : (
@@ -206,10 +206,10 @@ export default function LuxurySelect({
                             onChange(opt.value);
                             setOpen(false);
                           }}
-                          className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer ${
+                          className={`flex w-full items-center justify-between gap-2 rounded-sm px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer ${
                             isSelected
-                              ? "bg-indigo-50 text-indigo-700 font-semibold"
-                              : "text-slate-700 hover:bg-slate-100/80"
+                              ? "bg-powder-petal/45 text-on-accent font-semibold"
+                              : "text-on-accent hover:bg-linen"
                           }`}
                         >
                           <span className="flex items-center gap-2.5 truncate">
@@ -222,7 +222,7 @@ export default function LuxurySelect({
                             <span className="truncate">{opt.label}</span>
                           </span>
                           {isSelected && (
-                            <Check className="h-4 w-4 shrink-0 text-indigo-600" />
+                            <Check className="h-4 w-4 shrink-0 text-yale-blue" />
                           )}
                         </button>
                       );
@@ -244,25 +244,25 @@ export default function LuxurySelect({
                 minWidth: `${coords.width}px`,
                 maxWidth: "320px",
               }}
-              className="z-[9999] overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-slate-900/5"
+              className="z-[9999] overflow-hidden rounded-md border border-dust-grey bg-light-surface-bright/98 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-on-accent/5"
             >
               {showSearch && (
                 <div className="relative mb-1.5 px-1 pt-0.5">
-                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-vibrant-blue" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search..."
                     autoFocus
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-8 pr-2.5 py-1.5 text-xs text-slate-800 focus:border-indigo-400 focus:bg-white focus:outline-none"
+                    className="w-full rounded-sm border border-dust-grey bg-parchment pl-8 pr-2.5 py-1.5 text-xs text-on-accent focus:border-yale-blue focus:bg-white focus:outline-none"
                   />
                 </div>
               )}
 
               <div className="max-h-56 overflow-y-auto space-y-0.5">
                 {filteredOptions.length === 0 ? (
-                  <div className="px-3 py-3 text-center text-xs text-slate-400">
+                  <div className="px-3 py-3 text-center text-xs text-light-on-surface-variant">
                     No options found
                   </div>
                 ) : (
@@ -276,10 +276,10 @@ export default function LuxurySelect({
                           onChange(opt.value);
                           setOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
+                        className={`flex w-full items-center justify-between gap-2 rounded-sm px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-indigo-50 text-indigo-700 font-semibold"
-                            : "text-slate-700 hover:bg-slate-100/80 hover:text-slate-900"
+                            ? "bg-powder-petal/45 text-on-accent font-semibold"
+                            : "text-on-accent hover:bg-linen"
                         }`}
                       >
                         <span className="flex items-center gap-2 truncate">
@@ -292,7 +292,7 @@ export default function LuxurySelect({
                           <span className="truncate">{opt.label}</span>
                         </span>
                         {isSelected && (
-                          <Check className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-yale-blue" />
                         )}
                       </button>
                     );
